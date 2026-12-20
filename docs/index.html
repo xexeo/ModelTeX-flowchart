@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-fluxogram — ISO 5807 Flowcharts for LaTeX &amp; TikZ</title>
+  <meta name="description" content="ISO 5807:1985 traditional data, program, and system flowcharts for LaTeX and TikZ, built on the OMG Diagram Definition 1.1 core of modeltex-base.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-fluxogram/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-fluxogram/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-fluxogram icon">
+        <span>ModelTeX<span class="suffix">-fluxogram</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="manual.pdf">Manual PDF</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-fluxogram logo"></div>
+        <div class="badges">
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
+          <span class="badge">ISO 5807:1985 (23 Symbols)</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>ISO 5807 traditional flowcharts in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw data, program, and system flowcharts with all 23 normative ISO 5807 symbols and 3 line types, built natively on the OMG Diagram Definition 1.1 architecture of <code>modeltex-base</code> — supporting forward references, semantic ports, containment groups, DC <code>bounds=</code>, DI <code>waypoints=</code>, and <code>model=</code> bindings.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
+          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Complete ISO 5807 Coverage over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-fluxogram.dtx</code>) with a 6-test executable verification suite.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Clause 6 · 10 Symbols</span>
+            <h3>Data &amp; Storage Media</h3>
+            <p><code>\FlowData</code>, <code>\FlowStoredData</code>, <code>\FlowDocument</code>, <code>\FlowMultiDocument</code>, <code>\FlowManualInput</code>, <code>\FlowDatabase</code>, <code>\FlowSequentialStorage</code>, <code>\FlowInternalStorage</code>, <code>\FlowDisplay</code>, <code>\FlowCard</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Clause 7 · 8 Symbols</span>
+            <h3>Process &amp; Control Flow</h3>
+            <p><code>\FlowProcess</code>, <code>\FlowPredefined</code>, <code>\FlowManualOp</code>, <code>\FlowPreparation</code>, <code>\FlowDecision</code>, <code>\FlowLoopStart</code>, <code>\FlowLoopEnd</code>, <code>\FlowParallel</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Clauses 8–9 · Special &amp; Lines</span>
+            <h3>Terminators, Connectors &amp; Links</h3>
+            <p><code>\FlowTerminator</code>, <code>\FlowConnector</code>, <code>\FlowOffPage</code>, <code>\FlowAnnotation</code>, <code>\FlowDelay</code>, plus <code>\FlowLine</code>, <code>\FlowDashed</code>, <code>\FlowCommLink</code>, <code>\FlowGroup</code>, and <code>\FlowPort</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <h2 class="sec-title">Rendered ISO 5807 Examples</h2>
+        <p class="sec-sub">Compiled directly from the DocStrip-extracted examples and verified on both pdfLaTeX and LuaLaTeX.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Minimal Program Flowchart</span>
+            <h3>Parity Check (Forward References &amp; Orthogonal Branches)</h3>
+            <div class="fig"><img src="ex-minimal.png" alt="Minimal ISO 5807 program flowchart"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Complex Program Flowchart</span>
+            <h3>Batch Invoice Loop, Subroutines &amp; Off-Page Jumps</h3>
+            <div class="fig"><img src="ex-program.png" alt="Complex ISO 5807 program flowchart"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">System &amp; Data Flowchart · OMG DD 1.1</span>
+            <h3>Order Settlement: Media, Parallel Mode, Communication Link &amp; Waypoints</h3>
+            <div class="fig"><img src="ex-system.png" alt="ISO 5807 system flowchart with OMG DD features"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Complete Symbol Sheet</span>
+            <h3>All 23 ISO 5807:1985 Normative Symbols</h3>
+            <div class="fig"><img src="ex-catalog.png" alt="Complete ISO 5807 23-symbol catalog"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Build &amp; Verify</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.0 (branch <code>omgdd</code>). Extract the package, examples, and test suite from <code>modeltex-fluxogram.dtx</code>:</p>
+        <pre><code>latex modeltex-fluxogram.ins
+pdflatex -halt-on-error modeltex-fluxogram-tests.tex
+lualatex -halt-on-error modeltex-fluxogram-tests.tex
+lualatex modeltex-fluxogram.dtx</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>

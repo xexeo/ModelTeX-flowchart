@@ -1,0 +1,309 @@
+%%
+%% This is file `modeltex-fluxogram.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-fluxogram.dtx  (with options: `package')
+%% 
+%% modeltex-fluxogram -- ISO 5807 flowcharts with TikZ over OMG DD 1.1 (modeltex-base)
+%% Copyright (C) 2026 Geraldo Xexéo
+%% Distributed under the LaTeX Project Public License, version 1.3c or later.
+%% GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
+%% 
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-fluxogram}[2026/12/20 v0.1.0 ISO 5807 flowcharts over OMG DD 1.1]
+\RequirePackage{modeltex-base}[2026/12/20]
+\usetikzlibrary{shapes.geometric,shapes.symbols,shapes.misc,decorations.pathmorphing}
+
+\definecolor{fluxProcFill}{HTML}{E0F2FE}
+\definecolor{fluxProcDraw}{HTML}{0369A1}
+\definecolor{fluxDecFill}{HTML}{FEF3C7}
+\definecolor{fluxDecDraw}{HTML}{B45309}
+\definecolor{fluxDataFill}{HTML}{DCFCE7}
+\definecolor{fluxDataDraw}{HTML}{15803D}
+\definecolor{fluxTermFill}{HTML}{E0F7FA}
+\definecolor{fluxTermDraw}{HTML}{0E7490}
+\definecolor{fluxSpecFill}{HTML}{F3E8FF}
+\definecolor{fluxSpecDraw}{HTML}{6B21A8}
+\tikzset{
+  flux base/.style={
+    modeltex node,
+    minimum width=2.45cm,
+    minimum height=0.95cm,
+    align=center,
+    inner sep=4pt,
+    font=\small
+  },
+  % --- Data Symbols (Clause 6) ---
+  flux data/.style={
+    flux base,trapezium,trapezium left angle=72,trapezium right angle=108,
+    trapezium stretches body,draw=fluxDataDraw,fill=fluxDataFill
+  },
+  flux stored data/.style={
+    flux base,draw=fluxDataDraw,fill=fluxDataFill,rounded corners=0pt,
+    path picture={
+      \draw[line width=0.6pt,fluxDataDraw]
+        ([xshift=3.2mm]path picture bounding box.north west)
+          to[bend right=24] ([xshift=3.2mm]path picture bounding box.south west);
+    }
+  },
+  flux document/.style={
+    flux base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
+    draw=fluxDataDraw,fill=fluxDataFill,minimum height=1.08cm
+  },
+  flux multi document/.style={
+    flux document,
+    append after command={
+      \pgfextra{
+        \begin{pgfinterruptpath}
+          \draw[draw=fluxDataDraw,fill=fluxDataFill!75!white]
+            ([xshift=1.8mm,yshift=1.8mm]\tikzlastnode.north west) --
+            ([xshift=1.8mm,yshift=1.8mm]\tikzlastnode.north east) --
+            ([xshift=1.8mm,yshift=1.8mm]\tikzlastnode.south east) --
+            (\tikzlastnode.south east) -- (\tikzlastnode.north east) -- (\tikzlastnode.north west) -- cycle;
+        \end{pgfinterruptpath}
+      }
+    }
+  },
+  flux manual input/.style={
+    flux base,draw=none,fill=none,minimum height=1.05cm,
+    path picture={
+      \draw[sharp corners,line width=0.65pt,draw=fluxDataDraw,fill=fluxDataFill]
+        ([yshift=-2.8mm]path picture bounding box.north west) --
+        (path picture bounding box.north east) --
+        (path picture bounding box.south east) --
+        (path picture bounding box.south west) -- cycle;
+    }
+  },
+  flux database/.style={
+    flux base,cylinder,shape border rotate=90,aspect=0.28,
+    minimum width=2.2cm,minimum height=1.18cm,
+    draw=fluxDataDraw,fill=fluxDataFill
+  },
+  flux seq storage/.style={
+    flux base,circle,minimum width=1.28cm,minimum height=1.28cm,inner sep=2pt,
+    draw=fluxDataDraw,fill=fluxDataFill,
+    append after command={
+      \pgfextra{
+        \begin{pgfinterruptpath}
+          \draw[line width=0.7pt,fluxDataDraw]
+            (\tikzlastnode.south) -- ([xshift=6.5mm]\tikzlastnode.south);
+        \end{pgfinterruptpath}
+      }
+    }
+  },
+  flux internal storage/.style={
+    flux base,draw=fluxDataDraw,fill=fluxDataFill,
+    path picture={
+      \draw[sharp corners,line width=0.55pt,fluxDataDraw]
+        ([xshift=3.2mm]path picture bounding box.north west) --
+        ([xshift=3.2mm]path picture bounding box.south west)
+        ([yshift=-2.6mm]path picture bounding box.north west) --
+        ([yshift=-2.6mm]path picture bounding box.north east);
+    }
+  },
+  flux display/.style={
+    flux base,signal,signal to=west,signal pointer angle=125,
+    rounded corners=5pt,draw=fluxDataDraw,fill=fluxDataFill,minimum width=2.5cm
+  },
+  flux card/.style={
+    flux base,chamfered rectangle,chamfered rectangle corners={north west},
+    chamfered rectangle xsep=5pt,chamfered rectangle ysep=5pt,
+    draw=fluxDataDraw,fill=fluxDataFill
+  },
+  % --- Process Symbols (Clause 7) ---
+  flux process/.style={flux base,draw=fluxProcDraw,fill=fluxProcFill},
+  flux predefined/.style={
+    flux base,draw=fluxProcDraw,fill=fluxProcFill,inner xsep=8pt,
+    path picture={
+      \draw[sharp corners,line width=0.6pt,fluxProcDraw]
+        ([xshift=2.8mm]path picture bounding box.north west) --
+        ([xshift=2.8mm]path picture bounding box.south west)
+        ([xshift=-2.8mm]path picture bounding box.north east) --
+        ([xshift=-2.8mm]path picture bounding box.south east);
+    }
+  },
+  flux manual op/.style={
+    flux base,trapezium,shape border rotate=180,trapezium left angle=72,trapezium right angle=72,
+    trapezium stretches body,draw=fluxProcDraw,fill=fluxProcFill
+  },
+  flux preparation/.style={
+    flux base,signal,signal to=east and west,signal pointer angle=120,
+    draw=fluxProcDraw,fill=fluxProcFill,minimum width=2.6cm
+  },
+  flux decision/.style={
+    flux base,diamond,aspect=1.95,inner sep=2pt,minimum width=2.5cm,minimum height=1.25cm,
+    draw=fluxDecDraw,fill=fluxDecFill
+  },
+  flux loop start/.style={
+    flux base,chamfered rectangle,chamfered rectangle corners={north west,north east},
+    chamfered rectangle xsep=6pt,chamfered rectangle ysep=5pt,
+    draw=fluxProcDraw,fill=fluxProcFill
+  },
+  flux loop end/.style={
+    flux base,chamfered rectangle,chamfered rectangle corners={south west,south east},
+    chamfered rectangle xsep=6pt,chamfered rectangle ysep=5pt,
+    draw=fluxProcDraw,fill=fluxProcFill
+  },
+  flux parallel/.style={
+    minimum width=2.6cm,minimum height=0.22cm,inner sep=0pt,draw=none,fill=none,
+    path picture={
+      \draw[sharp corners,line width=1.1pt,fluxProcDraw]
+        (path picture bounding box.north west) -- (path picture bounding box.north east)
+        (path picture bounding box.south west) -- (path picture bounding box.south east);
+    }
+  },
+  % --- Special Symbols (Clause 9) ---
+  flux terminator/.style={
+    flux base,rounded corners=13pt,minimum width=2.3cm,minimum height=0.88cm,
+    draw=fluxTermDraw,fill=fluxTermFill
+  },
+  flux connector/.style={
+    flux base,circle,minimum width=0.88cm,minimum height=0.88cm,inner sep=1pt,
+    draw=fluxSpecDraw,fill=fluxSpecFill
+  },
+  flux offpage/.style={
+    flux base,signal,signal to=south,signal pointer angle=125,
+    minimum width=1.25cm,minimum height=1.08cm,inner sep=2pt,
+    draw=fluxSpecDraw,fill=fluxSpecFill
+  },
+  flux annotation/.style={
+    flux base,draw=none,fill=fluxSpecFill!45!white,align=left,font=\scriptsize,
+    minimum width=2.3cm,minimum height=0.85cm,
+    path picture={
+      \draw[sharp corners,line width=0.7pt,fluxSpecDraw]
+        ([xshift=3.5mm]path picture bounding box.north west) --
+        (path picture bounding box.north west) --
+        (path picture bounding box.south west) --
+        ([xshift=3.5mm]path picture bounding box.south west);
+    }
+  },
+  flux delay/.style={
+    flux base,draw=none,fill=none,minimum width=2.2cm,minimum height=0.92cm,
+    path picture={
+      \draw[line width=0.65pt,draw=fluxSpecDraw,fill=fluxSpecFill]
+        (path picture bounding box.north west) --
+        ([xshift=-4.6mm]path picture bounding box.north east)
+        arc[start angle=90,end angle=-90,radius=4.6mm] --
+        (path picture bounding box.south west) -- cycle;
+    }
+  },
+  % --- Line Styles (Clause 8) ---
+  flux comm line/.style={
+    decorate,decoration={zigzag,segment length=6pt,amplitude=2.2pt,pre length=4pt,post length=6pt}
+  }
+}
+\ModelTeXDeclareStyle{fluxogram/process}{draw=fluxProcDraw,fill=fluxProcFill}
+\ModelTeXDeclareStyle{fluxogram/decision}{draw=fluxDecDraw,fill=fluxDecFill}
+\ModelTeXDeclareStyle{fluxogram/data}{draw=fluxDataDraw,fill=fluxDataFill}
+\ModelTeXDeclareStyle{fluxogram/terminator}{draw=fluxTermDraw,fill=fluxTermFill}
+\ModelTeXDeclareStyle{fluxogram/special}{draw=fluxSpecDraw,fill=fluxSpecFill}
+
+\ModelTeXDeclareMarker{fluxogram/flow}{Stealth[length=2.4mm]}
+\ModelTeXDeclareMarker{fluxogram/open}{Straight Barb[length=2.3mm]}
+
+\ModelTeXDeclareDiagramKind{fluxogram/program}{}
+\ModelTeXDeclareDiagramKind{fluxogram/system}{}
+\ModelTeXDeclareDiagramKind{fluxogram/data}{}
+
+\newcommand\flux@defshape[3]{%
+  \expandafter\newcommand\csname flux@ren@#1\endcsname[3]{\modeltexMake{#2}{##1}{##2}{##3}}%
+  \expandafter\ModelTeXDeclareShapeMapping\expandafter{\expandafter f\expandafter l\expandafter u\expandafter x\expandafter o\expandafter g\expandafter r\expandafter a\expandafter m\expandafter /#1}%
+    {\csname flux@ren@#1\endcsname}%
+  \expandafter\NewDocumentCommand\csname #3\endcsname{O{} m +m}{%
+    \ModelTeXIfCollectingTF
+      {\ModelTeXViewShape[##1]{fluxogram/#1}{##2}{##3}}
+      {\modeltexMake{#2}{##1}{##2}{##3}}}}
+
+\flux@defshape{data}{flux data}{FlowData}
+\flux@defshape{stored-data}{flux stored data}{FlowStoredData}
+\flux@defshape{document}{flux document}{FlowDocument}
+\flux@defshape{multi-document}{flux multi document}{FlowMultiDocument}
+\flux@defshape{manual-input}{flux manual input}{FlowManualInput}
+\flux@defshape{database}{flux database}{FlowDatabase}
+\NewDocumentCommand\FlowDirectAccess{O{} m +m}{\FlowDatabase[#1]{#2}{#3}}
+\flux@defshape{seq-storage}{flux seq storage}{FlowSequentialStorage}
+\flux@defshape{internal-storage}{flux internal storage}{FlowInternalStorage}
+\flux@defshape{display}{flux display}{FlowDisplay}
+\flux@defshape{card}{flux card}{FlowCard}
+
+\flux@defshape{process}{flux process}{FlowProcess}
+\flux@defshape{predefined}{flux predefined}{FlowPredefined}
+\flux@defshape{manual-op}{flux manual op}{FlowManualOp}
+\flux@defshape{preparation}{flux preparation}{FlowPreparation}
+\flux@defshape{decision}{flux decision}{FlowDecision}
+\flux@defshape{loop-start}{flux loop start}{FlowLoopStart}
+\flux@defshape{loop-end}{flux loop end}{FlowLoopEnd}
+\flux@defshape{parallel}{flux parallel}{FlowParallel}
+
+\flux@defshape{terminator}{flux terminator}{FlowTerminator}
+\flux@defshape{connector}{flux connector}{FlowConnector}
+\flux@defshape{offpage}{flux offpage}{FlowOffPage}
+\flux@defshape{annotation}{flux annotation}{FlowAnnotation}
+\flux@defshape{delay}{flux delay}{FlowDelay}
+\ExplSyntaxOn
+\tl_new:N \l__flux_kind_tl
+\tl_new:N \l__flux_name_tl
+\tl_new:N \l__flux_rest_tl
+\pgfqkeys{/fluxogram/env}{%
+  kind/.code={\tl_set:Nn \l__flux_kind_tl {#1}},
+  name/.code={\tl_set:Nn \l__flux_name_tl {#1}},
+  .unknown/.code={\modeltex@appendopt\l__flux_rest_tl{#1}}}
+\NewDocumentEnvironment{fluxogram}{O{}}
+  {
+    \tl_set:Nn \l__flux_kind_tl {program}
+    \tl_clear:N \l__flux_name_tl
+    \tl_clear:N \l__flux_rest_tl
+    \pgfqkeys{/fluxogram/env}{#1}
+    \use:e
+      {
+        \exp_not:N \begin{modeltexdiagram}[
+          kind=fluxogram/\exp_not:V \l__flux_kind_tl,
+          name={\exp_not:V \l__flux_name_tl}
+          \exp_not:V \l__flux_rest_tl]
+      }
+  }
+  {\end{modeltexdiagram}}
+
+\cs_new_protected:Npn \__flux_draw_link:nnnnn #1#2#3#4#5
+  {
+    \group_begin:
+      \modeltexLabelReset
+      \__modeltex_view_endpoint:Nn \l__modeltex_source_tl {#3}
+      \__modeltex_view_endpoint:Nn \l__modeltex_target_tl {#4}
+      \use:e
+        {
+          \exp_not:N \modeltexLink[route=straight,\exp_not:n {#1},\exp_not:n {#2}]
+            {\exp_not:V \l__modeltex_source_tl}
+            {\exp_not:V \l__modeltex_target_tl}
+            {\exp_not:n {#5}}
+        }
+    \group_end:
+  }
+\NewDocumentCommand \FlowLine {O{} m m +m}
+  {
+    \ModelTeXIfCollectingTF
+      {\ModelTeXStageConnection{#2,#3}{\FlowLine[#1]{#2}{#3}{#4}}}
+      {\__flux_draw_link:nnnnn {end~marker=fluxogram/flow}{#1}{#2}{#3}{#4}}
+  }
+\NewDocumentCommand \FlowDashed {O{} m m +m}
+  {
+    \ModelTeXIfCollectingTF
+      {\ModelTeXStageConnection{#2,#3}{\FlowDashed[#1]{#2}{#3}{#4}}}
+      {\__flux_draw_link:nnnnn {dashed,arrows={-}}{#1}{#2}{#3}{#4}}
+  }
+\NewDocumentCommand \FlowCommLink {O{} m m +m}
+  {
+    \ModelTeXIfCollectingTF
+      {\ModelTeXStageConnection{#2,#3}{\FlowCommLink[#1]{#2}{#3}{#4}}}
+      {\__flux_draw_link:nnnnn {flux~comm~line,end~marker=fluxogram/flow}{#1}{#2}{#3}{#4}}
+  }
+\NewDocumentCommand \FlowGroup {O{} m m +m}
+  {\ModelTeXViewGroup[#1]{#2}{#3}{#4}}
+\NewDocumentCommand \FlowPort {m m m}
+  {\ModelTeXViewPort{#1}{#2}{#3}}
+\ExplSyntaxOff
+\endinput
+%%
+%% End of file `modeltex-fluxogram.sty'.
