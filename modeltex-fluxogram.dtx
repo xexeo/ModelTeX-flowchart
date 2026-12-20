@@ -173,6 +173,25 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-fluxogram-system.tex}
 % \begin{center}\diagramfit{\input{modeltex-fluxogram-system.tex}}\end{center}
 %
+% \section{Monochrome (Pure Black-and-White) Example}
+% Passing \texttt{monochrome} to \texttt{fluxogram} renders every symbol and flowline with
+% pure white background and pure black foreground—with no other colors—for print journals:
+% \begin{center}
+% \diagramfit{%
+% \begin{fluxogram}[monochrome]
+%   \FlowTerminator[at={(0,4.2)}]{s}{Start}
+%   \FlowData[at={(0,2.5)}]{r}{Read $x$}
+%   \FlowDecision[at={(0,0.6)}]{d}{$x > 0$?}
+%   \FlowPredefined[at={(4.2,0.6)}]{p}{Process($x$)}
+%   \FlowTerminator[at={(0,-1.4)}]{e}{End}
+%   \FlowLine{s.s}{r.n}{}
+%   \FlowLine{r.s}{d.n}{}
+%   \FlowLine[label pos=n]{d.e}{p.w}{Yes}
+%   \FlowLine[label pos=e]{d.s}{e.n}{No}
+%   \FlowLine[route=vh]{p.s}{e.e}{}
+% \end{fluxogram}}
+% \end{center}
+%
 % \section{Complete ISO 5807 Symbol Catalog (All 23 Symbols)}
 % The sheet below renders all 23 normative symbols grouped into Data, Process, and Special
 % classes, using the default \textsf{modeltex-fluxogram} palette.
@@ -789,6 +808,13 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \pgfqkeys{/fluxogram/env}{%
   kind/.code={\tl_set:Nn \l__flux_kind_tl {#1}},
   name/.code={\tl_set:Nn \l__flux_name_tl {#1}},
+  monochrome/.code={%
+    \colorlet{fluxProcFill}{white}\colorlet{fluxProcDraw}{black}%
+    \colorlet{fluxDecFill}{white}\colorlet{fluxDecDraw}{black}%
+    \colorlet{fluxDataFill}{white}\colorlet{fluxDataDraw}{black}%
+    \colorlet{fluxTermFill}{white}\colorlet{fluxTermDraw}{black}%
+    \colorlet{fluxSpecFill}{white}\colorlet{fluxSpecDraw}{black}%
+    \tl_put_right:Nn \l__flux_rest_tl {,monochrome}},
   .unknown/.code={\modeltex@appendopt\l__flux_rest_tl{#1}}}
 \NewDocumentEnvironment{fluxogram}{O{}}
   {

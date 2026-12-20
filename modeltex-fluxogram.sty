@@ -263,6 +263,13 @@
 \pgfqkeys{/fluxogram/env}{%
   kind/.code={\tl_set:Nn \l__flux_kind_tl {#1}},
   name/.code={\tl_set:Nn \l__flux_name_tl {#1}},
+  monochrome/.code={%
+    \colorlet{fluxProcFill}{white}\colorlet{fluxProcDraw}{black}%
+    \colorlet{fluxDecFill}{white}\colorlet{fluxDecDraw}{black}%
+    \colorlet{fluxDataFill}{white}\colorlet{fluxDataDraw}{black}%
+    \colorlet{fluxTermFill}{white}\colorlet{fluxTermDraw}{black}%
+    \colorlet{fluxSpecFill}{white}\colorlet{fluxSpecDraw}{black}%
+    \tl_put_right:Nn \l__flux_rest_tl {,monochrome}},
   .unknown/.code={\modeltex@appendopt\l__flux_rest_tl{#1}}}
 \NewDocumentEnvironment{fluxogram}{O{}}
   {
