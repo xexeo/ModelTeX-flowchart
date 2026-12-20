@@ -1,4 +1,4 @@
-\begin{fluxogram}[kind=program,name=Parity Check]
+\begin{flowchart}[kind=program,name=Parity Check]
   \FlowLine{start.s}{read.n}{}
   \FlowTerminator[at={(0,4.5)}]{start}{Start}
   \FlowData[at={(0,2.8)}]{read}{Read $n$}
@@ -11,4 +11,4 @@
   \FlowLine[label pos=e]{even.s}{ok.n}{Yes}
   \FlowLine[route=vh]{ok.s}{stop.w}{}
   \FlowLine[route=vh]{odd.s}{stop.e}{}
-\end{fluxogram}
+\end{flowchart}

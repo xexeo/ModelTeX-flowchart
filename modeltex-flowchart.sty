@@ -1,18 +1,18 @@
 %%
-%% This is file `modeltex-fluxogram.sty',
+%% This is file `modeltex-flowchart.sty',
 %% generated with the docstrip utility.
 %%
 %% The original source files were:
 %%
-%% modeltex-fluxogram.dtx  (with options: `package')
+%% modeltex-flowchart.dtx  (with options: `package')
 %% 
-%% modeltex-fluxogram -- ISO 5807 flowcharts with TikZ over OMG DD 1.1 (modeltex-base)
+%% modeltex-flowchart -- ISO 5807 flowcharts with TikZ over OMG DD 1.1 (modeltex-base)
 %% Copyright (C) 2026 Geraldo Xexéo
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
-%% GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
+%% GENERATED FILE: do not edit; change modeltex-flowchart.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-fluxogram}[2026/12/20 v0.1.1 ISO 5807 flowcharts over OMG DD 1.1]
+\ProvidesPackage{modeltex-flowchart}[2026/12/20 v0.2.0 ISO 5807 flowcharts over OMG DD 1.1]
 \RequirePackage{modeltex-base}[2026/12/20]
 \usetikzlibrary{shapes.geometric,shapes.symbols,shapes.misc,decorations.pathmorphing}
 
@@ -213,54 +213,54 @@
     decorate,decoration={zigzag,segment length=6pt,amplitude=2.2pt,pre length=4pt,post length=6pt}
   }
 }
-\ModelTeXDeclareStyle{fluxogram/process}{draw=fluxProcDraw,fill=fluxProcFill}
-\ModelTeXDeclareStyle{fluxogram/decision}{draw=fluxDecDraw,fill=fluxDecFill}
-\ModelTeXDeclareStyle{fluxogram/data}{draw=fluxDataDraw,fill=fluxDataFill}
-\ModelTeXDeclareStyle{fluxogram/terminator}{draw=fluxTermDraw,fill=fluxTermFill}
-\ModelTeXDeclareStyle{fluxogram/special}{draw=fluxSpecDraw,fill=fluxSpecFill}
+\ModelTeXDeclareStyle{flowchart/process}{draw=fluxProcDraw,fill=fluxProcFill}
+\ModelTeXDeclareStyle{flowchart/decision}{draw=fluxDecDraw,fill=fluxDecFill}
+\ModelTeXDeclareStyle{flowchart/data}{draw=fluxDataDraw,fill=fluxDataFill}
+\ModelTeXDeclareStyle{flowchart/terminator}{draw=fluxTermDraw,fill=fluxTermFill}
+\ModelTeXDeclareStyle{flowchart/special}{draw=fluxSpecDraw,fill=fluxSpecFill}
 
-\ModelTeXDeclareMarker{fluxogram/flow}{Stealth[length=2.4mm]}
-\ModelTeXDeclareMarker{fluxogram/open}{Straight Barb[length=2.3mm]}
+\ModelTeXDeclareMarker{flowchart/flow}{Stealth[length=2.4mm]}
+\ModelTeXDeclareMarker{flowchart/open}{Straight Barb[length=2.3mm]}
 
-\ModelTeXDeclareDiagramKind{fluxogram/program}{}
-\ModelTeXDeclareDiagramKind{fluxogram/system}{}
-\ModelTeXDeclareDiagramKind{fluxogram/data}{}
+\ModelTeXDeclareDiagramKind{flowchart/program}{}
+\ModelTeXDeclareDiagramKind{flowchart/system}{}
+\ModelTeXDeclareDiagramKind{flowchart/data}{}
 
-\ModelTeXDefineShapeCommand\FlowData{fluxogram/data}{flux data}
-\ModelTeXDefineShapeCommand\FlowStoredData{fluxogram/stored-data}{flux stored data}
-\ModelTeXDefineShapeCommand\FlowDocument{fluxogram/document}{flux document}
-\ModelTeXDefineShapeCommand\FlowMultiDocument{fluxogram/multi-document}{flux multi document}
-\ModelTeXDefineShapeCommand\FlowManualInput{fluxogram/manual-input}{flux manual input}
-\ModelTeXDefineShapeCommand\FlowDatabase{fluxogram/database}{flux database}
+\ModelTeXDefineShapeCommand\FlowData{flowchart/data}{flux data}
+\ModelTeXDefineShapeCommand\FlowStoredData{flowchart/stored-data}{flux stored data}
+\ModelTeXDefineShapeCommand\FlowDocument{flowchart/document}{flux document}
+\ModelTeXDefineShapeCommand\FlowMultiDocument{flowchart/multi-document}{flux multi document}
+\ModelTeXDefineShapeCommand\FlowManualInput{flowchart/manual-input}{flux manual input}
+\ModelTeXDefineShapeCommand\FlowDatabase{flowchart/database}{flux database}
 \NewDocumentCommand\FlowDirectAccess{O{} m +m}{\FlowDatabase[#1]{#2}{#3}}
-\ModelTeXDefineShapeCommand\FlowSequentialStorage{fluxogram/seq-storage}{flux seq storage}
-\ModelTeXDefineShapeCommand\FlowInternalStorage{fluxogram/internal-storage}{flux internal storage}
-\ModelTeXDefineShapeCommand\FlowDisplay{fluxogram/display}{flux display}
-\ModelTeXDefineShapeCommand\FlowCard{fluxogram/card}{flux card}
+\ModelTeXDefineShapeCommand\FlowSequentialStorage{flowchart/seq-storage}{flux seq storage}
+\ModelTeXDefineShapeCommand\FlowInternalStorage{flowchart/internal-storage}{flux internal storage}
+\ModelTeXDefineShapeCommand\FlowDisplay{flowchart/display}{flux display}
+\ModelTeXDefineShapeCommand\FlowCard{flowchart/card}{flux card}
 
-\ModelTeXDefineShapeCommand\FlowProcess{fluxogram/process}{flux process}
-\ModelTeXDefineShapeCommand\FlowPredefined{fluxogram/predefined}{flux predefined}
-\ModelTeXDefineShapeCommand\FlowManualOp{fluxogram/manual-op}{flux manual op}
-\ModelTeXDefineShapeCommand\FlowPreparation{fluxogram/preparation}{flux preparation}
-\ModelTeXDefineShapeCommand\FlowDecision{fluxogram/decision}{flux decision}
-\ModelTeXDefineShapeCommand\FlowLoopStart{fluxogram/loop-start}{flux loop start}
-\ModelTeXDefineShapeCommand\FlowLoopEnd{fluxogram/loop-end}{flux loop end}
-\ModelTeXDefineShapeCommand\FlowParallel{fluxogram/parallel}{flux parallel}
+\ModelTeXDefineShapeCommand\FlowProcess{flowchart/process}{flux process}
+\ModelTeXDefineShapeCommand\FlowPredefined{flowchart/predefined}{flux predefined}
+\ModelTeXDefineShapeCommand\FlowManualOp{flowchart/manual-op}{flux manual op}
+\ModelTeXDefineShapeCommand\FlowPreparation{flowchart/preparation}{flux preparation}
+\ModelTeXDefineShapeCommand\FlowDecision{flowchart/decision}{flux decision}
+\ModelTeXDefineShapeCommand\FlowLoopStart{flowchart/loop-start}{flux loop start}
+\ModelTeXDefineShapeCommand\FlowLoopEnd{flowchart/loop-end}{flux loop end}
+\ModelTeXDefineShapeCommand\FlowParallel{flowchart/parallel}{flux parallel}
 
-\ModelTeXDefineShapeCommand\FlowTerminator{fluxogram/terminator}{flux terminator}
-\ModelTeXDefineShapeCommand\FlowConnector{fluxogram/connector}{flux connector}
-\ModelTeXDefineShapeCommand\FlowOffPage{fluxogram/offpage}{flux offpage}
-\ModelTeXDefineShapeCommand\FlowAnnotation{fluxogram/annotation}{flux annotation}
-\ModelTeXDefineShapeCommand\FlowDelay{fluxogram/delay}{flux delay}
+\ModelTeXDefineShapeCommand\FlowTerminator{flowchart/terminator}{flux terminator}
+\ModelTeXDefineShapeCommand\FlowConnector{flowchart/connector}{flux connector}
+\ModelTeXDefineShapeCommand\FlowOffPage{flowchart/offpage}{flux offpage}
+\ModelTeXDefineShapeCommand\FlowAnnotation{flowchart/annotation}{flux annotation}
+\ModelTeXDefineShapeCommand\FlowDelay{flowchart/delay}{flux delay}
 
-\ModelTeXDefineConnectorCommand\FlowLine{fluxogram/flow}{end marker=fluxogram/flow}
-\ModelTeXDefineConnectorCommand\FlowDashed{fluxogram/dashed}{dashed,arrows={-}}
-\ModelTeXDefineConnectorCommand\FlowCommLink{fluxogram/comm}{flux comm line,end marker=fluxogram/flow}
+\ModelTeXDefineConnectorCommand\FlowLine{flowchart/flow}{end marker=flowchart/flow}
+\ModelTeXDefineConnectorCommand\FlowDashed{flowchart/dashed}{dashed,arrows={-}}
+\ModelTeXDefineConnectorCommand\FlowCommLink{flowchart/comm}{flux comm line,end marker=flowchart/flow}
 \ExplSyntaxOn
 \tl_new:N \l__flux_kind_tl
 \tl_new:N \l__flux_name_tl
 \tl_new:N \l__flux_rest_tl
-\pgfqkeys{/fluxogram/env}{%
+\pgfqkeys{/flowchart/env}{%
   kind/.code={\tl_set:Nn \l__flux_kind_tl {#1}},
   name/.code={\tl_set:Nn \l__flux_name_tl {#1}},
   monochrome/.code={%
@@ -271,16 +271,16 @@
     \colorlet{fluxSpecFill}{white}\colorlet{fluxSpecDraw}{black}%
     \tl_put_right:Nn \l__flux_rest_tl {,monochrome}},
   .unknown/.code={\modeltex@appendopt\l__flux_rest_tl{#1}}}
-\NewDocumentEnvironment{fluxogram}{O{}}
+\NewDocumentEnvironment{flowchart}{O{}}
   {
     \tl_set:Nn \l__flux_kind_tl {program}
     \tl_clear:N \l__flux_name_tl
     \tl_clear:N \l__flux_rest_tl
-    \pgfqkeys{/fluxogram/env}{#1}
+    \pgfqkeys{/flowchart/env}{#1}
     \use:e
       {
         \exp_not:N \begin{modeltexdiagram}[
-          kind=fluxogram/\exp_not:V \l__flux_kind_tl,
+          kind=flowchart/\exp_not:V \l__flux_kind_tl,
           name={\exp_not:V \l__flux_name_tl}
           \exp_not:V \l__flux_rest_tl]
       }
@@ -294,4 +294,4 @@
 \ExplSyntaxOff
 \endinput
 %%
-%% End of file `modeltex-fluxogram.sty'.
+%% End of file `modeltex-flowchart.sty'.

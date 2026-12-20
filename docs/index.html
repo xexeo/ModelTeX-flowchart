@@ -3,61 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>modeltex-fluxogram — ISO 5807 Flowcharts for LaTeX &amp; TikZ</title>
+  <title>modeltex-flowchart — ISO 5807 Flowcharts for LaTeX &amp; TikZ</title>
   <meta name="description" content="ISO 5807:1985 traditional data, program, and system flowcharts for LaTeX and TikZ, built on the OMG Diagram Definition 1.1 core of modeltex-base.">
   <meta name="author" content="Geraldo Xexéo">
-  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-fluxogram/">
-  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-fluxogram/pt/">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-flowchart/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-flowchart/pt/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="nav-brand" href="./">
-        <img src="favicon.svg" alt="modeltex-fluxogram icon">
-        <span>ModelTeX<span class="suffix">-fluxogram</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#examples">Examples</a>
-        <a href="#install">Install</a>
-        <a href="manual.pdf">Manual PDF</a>
-        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
-        <span class="lang-switch" aria-label="Language">
-          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
-          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
-        </span>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-fluxogram logo"></div>
-        <div class="badges">
-          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
-          <span class="badge">ISO 5807:1985 (23 Symbols)</span>
-          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
-          <span class="badge">LPPL 1.3c</span>
-        </div>
+        <div class="page-language"><span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span></div>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-flowchart logo"></div>
         <h1>ISO 5807 traditional flowcharts in native LaTeX &amp; TikZ</h1>
-        <p class="lead">Draw data, program, and system flowcharts with all 23 normative ISO 5807 symbols and 3 line types, built natively on the OMG Diagram Definition 1.1 architecture of <code>modeltex-base</code> — supporting forward references, semantic ports, containment groups, DC <code>bounds=</code>, DI <code>waypoints=</code>, and <code>model=</code> bindings.</p>
+        <p class="lead">Draw ISO 5807 data, program, and system flowcharts in LaTeX and TikZ.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-fluxogram">GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-flowchart">GitHub</a>
           <a class="btn btn-secondary" href="manual.pdf">Manual</a>
           <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
-
+        <div class="badges"><span class="badge stable">v0.2.0 · ISO 5807:1985</span></div>
       </div>
     </section>
 
     <section class="alt" id="overview">
       <div class="wrap">
         <h2 class="sec-title">Complete ISO 5807 Coverage over OMG DD 1.1</h2>
-        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-fluxogram.dtx</code>) with a 6-test executable verification suite.</p>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-flowchart.dtx</code>) with a 6-test executable verification suite.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Clause 6 · 10 Symbols</span>
@@ -105,7 +83,7 @@
           </article>
           <article class="card wide">
             <span class="pill-tag">Monochrome · Print-Ready</span>
-            <h3>Pure Black-and-White Mode (<code>\begin{fluxogram}[monochrome]</code>)</h3>
+            <h3>Pure Black-and-White Mode (<code>\begin{flowchart}[monochrome]</code>)</h3>
             <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white ISO 5807 flowchart"></div>
           </article>
         </div>
@@ -115,20 +93,20 @@
     <section class="alt" id="install">
       <div class="wrap">
         <h2 class="sec-title">Build &amp; Verify</h2>
-        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.0 (branch <code>omgdd</code>). Extract the package, examples, and test suite from <code>modeltex-fluxogram.dtx</code>:</p>
-        <pre><code>latex modeltex-fluxogram.ins
-pdflatex -halt-on-error modeltex-fluxogram-tests.tex
-lualatex -halt-on-error modeltex-fluxogram-tests.tex
-lualatex modeltex-fluxogram.dtx</code></pre>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5. Extract the package, examples, and test suite from <code>modeltex-flowchart.dtx</code>:</p>
+        <pre><code>latex modeltex-flowchart.ins
+pdflatex -halt-on-error modeltex-flowchart-tests.tex
+lualatex -halt-on-error modeltex-flowchart-tests.tex
+lualatex modeltex-flowchart.dtx</code></pre>
       </div>
     </section>
       <section class="alt" id="quick-reference">
       <div class="wrap">
         <h2 class="sec-title">Quick Reference</h2>
         <p>Declare symbols with identifiers and connect their anchors with flow lines. <a href="manual.pdf">See the manual for all options.</a></p>
-        <pre><code>\usepackage{modeltex-fluxogram}
+        <pre><code>\usepackage{modeltex-flowchart}
 
-\begin{fluxogram}[kind=program,name=Parity Check]
+\begin{flowchart}[kind=program,name=Parity Check]
   \FlowLine{start.s}{read.n}{}
   \FlowTerminator[at={(0,4.5)}]{start}{Start}
   \FlowData[at={(0,2.8)}]{read}{Read $n$}
@@ -141,7 +119,7 @@ lualatex modeltex-fluxogram.dtx</code></pre>
   \FlowLine[label pos=e]{even.s}{ok.n}{Yes}
   \FlowLine[route=vh]{ok.s}{stop.w}{}
   \FlowLine[route=vh]{odd.s}{stop.e}{}
-\end{fluxogram}</code></pre>
+\end{flowchart}</code></pre>
       </div>
     </section>
   </main>

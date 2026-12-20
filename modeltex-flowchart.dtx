@@ -1,14 +1,14 @@
 % \iffalse meta-comment
 %
-% modeltex-fluxogram.dtx -- ISO 5807 flowcharts with TikZ over modeltex-base (OMG DD 1.1)
+% modeltex-flowchart.dtx -- ISO 5807 flowcharts with TikZ over modeltex-base (OMG DD 1.1)
 % Copyright (C) 2026 Geraldo Xexéo
 %
 % This work may be distributed and/or modified under the conditions of the LaTeX
 % Project Public License (LPPL), version 1.3c or later.
 % https://www.latex-project.org/lppl.txt
 %
-% Run  latex modeltex-fluxogram.ins  to generate modeltex-fluxogram.sty, examples, and tests.
-% Run  lualatex modeltex-fluxogram.dtx  (or pdflatex) twice to typeset this manual.
+% Run  latex modeltex-flowchart.ins  to generate modeltex-flowchart.sty, examples, and tests.
+% Run  lualatex modeltex-flowchart.dtx  (or pdflatex) twice to typeset this manual.
 % \fi
 %
 % \iffalse
@@ -19,23 +19,24 @@
 \askforoverwritefalse
 \preamble
 
-modeltex-fluxogram -- ISO 5807 flowcharts with TikZ over OMG DD 1.1 (modeltex-base)
+modeltex-flowchart -- ISO 5807 flowcharts with TikZ over OMG DD 1.1 (modeltex-base)
 Copyright (C) 2026 Geraldo Xexéo
 Distributed under the LaTeX Project Public License, version 1.3c or later.
-GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
+GENERATED FILE: do not edit; change modeltex-flowchart.dtx instead.
 
 \endpreamble
 \generate{
-  \file{modeltex-fluxogram.sty}{\from{modeltex-fluxogram.dtx}{package}}
+  \file{modeltex-flowchart.sty}{\from{modeltex-flowchart.dtx}{package}}
 }
 \nopreamble
 \nopostamble
 \generate{
-  \file{modeltex-fluxogram-minimal.tex}{\from{modeltex-fluxogram.dtx}{minimal}}
-  \file{modeltex-fluxogram-program.tex}{\from{modeltex-fluxogram.dtx}{program}}
-  \file{modeltex-fluxogram-system.tex}{\from{modeltex-fluxogram.dtx}{system}}
-  \file{modeltex-fluxogram-catalog.tex}{\from{modeltex-fluxogram.dtx}{catalog}}
-  \file{modeltex-fluxogram-tests.tex}{\from{modeltex-fluxogram.dtx}{test}}
+  \file{modeltex-flowchart-minimal.tex}{\from{modeltex-flowchart.dtx}{minimal}}
+  \file{modeltex-flowchart-program.tex}{\from{modeltex-flowchart.dtx}{program}}
+  \file{modeltex-flowchart-system.tex}{\from{modeltex-flowchart.dtx}{system}}
+  \file{modeltex-flowchart-catalog.tex}{\from{modeltex-flowchart.dtx}{catalog}}
+  \file{modeltex-flowchart-monochrome.tex}{\from{modeltex-flowchart.dtx}{monochrome}}
+  \file{modeltex-flowchart-tests.tex}{\from{modeltex-flowchart.dtx}{test}}
 }
 \endgroup
 \documentclass[a4paper,11pt]{ltxdoc}
@@ -52,7 +53,7 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \usepackage[english]{babel}
 \usepackage{booktabs}
 \usepackage{tabularx}
-\usepackage{modeltex-fluxogram}
+\usepackage{modeltex-flowchart}
 \EnableCrossrefs
 \setcounter{tocdepth}{2}
 \PageIndex
@@ -63,21 +64,21 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
   {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
 \begin{document}
-  \DocInput{modeltex-fluxogram.dtx}
+  \DocInput{modeltex-flowchart.dtx}
   \PrintChanges
   \PrintIndex
 \end{document}
 %</driver>
 % \fi
 %
-% \GetFileInfo{modeltex-fluxogram.sty}
-% \title{The \textsf{modeltex-fluxogram} Package\\\large Version \fileversion{} --- ISO 5807 Flowcharts for \LaTeX{} and TikZ over OMG DD 1.1}
+% \GetFileInfo{modeltex-flowchart.sty}
+% \title{The \textsf{modeltex-flowchart} Package\\\large Version \fileversion{} --- ISO 5807 Flowcharts for \LaTeX{} and TikZ over OMG DD 1.1}
 % \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
 % \date{20 December 2026}
 % \maketitle
 %
 % \begin{abstract}\noindent
-% \textsf{modeltex-fluxogram} typesets traditional data, program, and system flowcharts
+% \textsf{modeltex-flowchart} typesets traditional data, program, and system flowcharts
 % conforming to International Standard \textbf{ISO~5807:1985} directly in \LaTeX{} and
 % TikZ. Built natively on the OMG Diagram Definition~1.1 architecture of
 % \textsf{modeltex-base}~v0.6.0, it registers scoped Diagram Graphics (DG) styles, markers,
@@ -113,26 +114,26 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 %
 % \section{OMG Diagram Definition 1.1 Division of Responsibilities}
 % Rather than reimplementing view collection, validation, or routing,
-% \textsf{modeltex-fluxogram} builds strictly inside the OMG~DD~1.1 boundary defined by
+% \textsf{modeltex-flowchart} builds strictly inside the OMG~DD~1.1 boundary defined by
 % \textsf{modeltex-base}:
 %
 % \begin{center}
 % \small
 % \begin{tabularx}{\linewidth}{@{}lXX@{}}
 %   \toprule
-%   \textbf{OMG DD Layer} & \textbf{\textsf{modeltex-base} (Shared Core)} & \textbf{\textsf{modeltex-fluxogram} (Notation)} \\
+%   \textbf{OMG DD Layer} & \textbf{\textsf{modeltex-base} (Shared Core)} & \textbf{\textsf{modeltex-flowchart} (Notation)} \\
 %   \midrule
 %   \textbf{Domain Model} & Tracks \cs{ModelTeXModelElement} and validates \texttt{model=} references. & Defines flowchart semantics (control flow, decision branches, I/O media, subroutines). \\
 %   \textbf{DC (Common)} & Provides \texttt{at=}, \texttt{bounds=\{x,y,w,h\}}, and \texttt{waypoints=}. & Supplies ISO~5807 aspect ratios and balanced default box dimensions. \\
-%   \textbf{DI (Interchange)} & Owns \texttt{modeltexdiagram}, deferred validation, ports, groups, and layout execution. & Declares \texttt{fluxogram/program}, \texttt{fluxogram/system}, and \texttt{fluxogram/data} kinds. \\
+%   \textbf{DI (Interchange)} & Owns \texttt{modeltexdiagram}, deferred validation, ports, groups, and layout execution. & Declares \texttt{flowchart/program}, \texttt{flowchart/system}, and \texttt{flowchart/data} kinds. \\
 %   \textbf{DG (Graphics)} & Owns scoped \texttt{Style}/\texttt{Marker} registries, routes, anchors, and arrow labels. & Draws all 23 ISO~5807 TikZ geometries, path decorations, and semantic color palette. \\
 %   \bottomrule
 % \end{tabularx}
 % \end{center}
 %
 % \section{Installation and Build Pipeline}
-% Run \texttt{latex modeltex-fluxogram.ins} to extract \texttt{modeltex-fluxogram.sty}, the
-% four manual examples, and the standalone test suite \texttt{modeltex-fluxogram-tests.tex}.
+% Run \texttt{latex modeltex-flowchart.ins} to extract \texttt{modeltex-flowchart.sty}, the
+% five manual examples, and the standalone test suite \texttt{modeltex-flowchart-tests.tex}.
 % Requires \textsf{modeltex-base}~v0.6.0 (branch \texttt{omgdd}). Compiles identically under
 % pdf\LaTeX{} and Lua\LaTeX{} under LPPL~1.3c or later.
 %
@@ -140,15 +141,15 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \part{Introduction to ISO 5807 Flowchart Models and Examples}
 %
 % \section{Minimal Program Flowchart}
-% The \texttt{fluxogram} environment wraps \texttt{modeltexdiagram} so forward references
+% The \texttt{flowchart} environment wraps \texttt{modeltexdiagram} so forward references
 % work automatically. In the example below, line~2 declares the flowline from \texttt{start}
 % to \texttt{read} before any shape is declared; lines~3--7 declare a Terminator, Data input,
 % Decision diamond, Process box, and final Terminator; lines~8--11 connect the control-flow
 % branches with orthogonal routing (\texttt{route=hv}) and directional labels
 % (\texttt{label pos=e}, \texttt{label pos=n}).
 %
-% \VerbatimInput[fontsize=\small,numbers=left,xleftmargin=2em]{modeltex-fluxogram-minimal.tex}
-% \begin{center}\diagramfit{\input{modeltex-fluxogram-minimal.tex}}\end{center}
+% \VerbatimInput[fontsize=\small,numbers=left,xleftmargin=2em]{modeltex-flowchart-minimal.tex}
+% \begin{center}\diagramfit{\input{modeltex-flowchart-minimal.tex}}\end{center}
 %
 % \section{Complex Program Flowchart (Loops, Subroutines, Connectors, and Groups)}
 % This algorithm computes batch invoice totals using ISO~5807 structured-programming
@@ -158,8 +159,8 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % conditions, \cs{FlowConnector} and \cs{FlowOffPage} handle page jumps,
 % \cs{FlowAnnotation} attaches a margin note, and \cs{FlowGroup} frames the processing phase.
 %
-% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-fluxogram-program.tex}
-% \begin{center}\diagramfit{\input{modeltex-fluxogram-program.tex}}\end{center}
+% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-flowchart-program.tex}
+% \begin{center}\diagramfit{\input{modeltex-flowchart-program.tex}}\end{center}
 %
 % \section{System and Data Flowchart (Media, Parallel Mode, and OMG DD Features)}
 % ISO~5807 System Flowcharts document data media and hardware/software flows. This example
@@ -170,43 +171,32 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \texttt{bounds=} sets exact DC geometry, \texttt{waypoints=} routes the audit return path,
 % and \texttt{shared style=} applies a registered DG style.
 %
-% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-fluxogram-system.tex}
-% \begin{center}\diagramfit{\input{modeltex-fluxogram-system.tex}}\end{center}
+% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-flowchart-system.tex}
+% \begin{center}\diagramfit{\input{modeltex-flowchart-system.tex}}\end{center}
 %
 % \section{Monochrome (Pure Black-and-White) Example}
-% Passing \texttt{monochrome} to \texttt{fluxogram} renders every symbol and flowline with
+% Passing \texttt{monochrome} to \texttt{flowchart} renders every symbol and flowline with
 % pure white background and pure black foreground—with no other colors—for print journals:
+% \VerbatimInput[fontsize=\scriptsize,breaklines=true]{modeltex-flowchart-monochrome.tex}
 % \begin{center}
-% \diagramfit{%
-% \begin{fluxogram}[monochrome]
-%   \FlowTerminator[at={(0,4.2)}]{s}{Start}
-%   \FlowData[at={(0,2.5)}]{r}{Read $x$}
-%   \FlowDecision[at={(0,0.6)}]{d}{$x > 0$?}
-%   \FlowPredefined[at={(4.2,0.6)}]{p}{Process($x$)}
-%   \FlowTerminator[at={(0,-1.4)}]{e}{End}
-%   \FlowLine{s.s}{r.n}{}
-%   \FlowLine{r.s}{d.n}{}
-%   \FlowLine[label pos=n]{d.e}{p.w}{Yes}
-%   \FlowLine[label pos=e]{d.s}{e.n}{No}
-%   \FlowLine[route=vh]{p.s}{e.e}{}
-% \end{fluxogram}}
+% \diagramfit{\input{modeltex-flowchart-monochrome.tex}}
 % \end{center}
 %
 % \section{Complete ISO 5807 Symbol Catalog (All 23 Symbols)}
 % The sheet below renders all 23 normative symbols grouped into Data, Process, and Special
-% classes, using the default \textsf{modeltex-fluxogram} palette.
+% classes, using the default \textsf{modeltex-flowchart} palette.
 %
-% \begin{center}\diagramfit{\input{modeltex-fluxogram-catalog.tex}}\end{center}
+% \begin{center}\diagramfit{\input{modeltex-flowchart-catalog.tex}}\end{center}
 %
 % \clearpage
 % \part{Reference Manual and Verification}
 %
 % \section{Environment and Diagram Kinds}
 % \begin{description}
-%   \item[] \DescribeEnv{fluxogram}\texttt{\textbackslash begin\{fluxogram\}[keys] \dots \textbackslash end\{fluxogram\}}\par
+%   \item[] \DescribeEnv{flowchart}\texttt{\textbackslash begin\{flowchart\}[keys] \dots \textbackslash end\{flowchart\}}\par
 %     Opens an OMG~DD \texttt{modeltexdiagram}. Supported keys:
 %     \texttt{kind=program\textbar{}system\textbar{}data} (maps to registered kinds
-%     \texttt{fluxogram/program}, \texttt{fluxogram/system}, \texttt{fluxogram/data}; default
+%     \texttt{flowchart/program}, \texttt{flowchart/system}, \texttt{flowchart/data}; default
 %     \texttt{program}), \texttt{name=}\meta{title}, and any TikZ picture options. All view
 %     state ends cleanly when the environment closes.
 % \end{description}
@@ -219,52 +209,52 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 %
 % \subsection{Data Symbols (Clause 6 --- 10 Symbols)}
 % \begin{description}
-%   \item[] \DescribeMacro{\FlowData}\cs{FlowData} --- Generic Data / I/O (parallelogram, mapping \texttt{fluxogram/data}).
-%   \item[] \DescribeMacro{\FlowStoredData}\cs{FlowStoredData} --- Stored Data (curved cylinder-arc box, \texttt{fluxogram/stored-data}).
-%   \item[] \DescribeMacro{\FlowDocument}\cs{FlowDocument} --- Single Document (wavy-bottom tape, \texttt{fluxogram/document}).
-%   \item[] \DescribeMacro{\FlowMultiDocument}\cs{FlowMultiDocument} --- Multiple Documents (stacked wavy-bottom sheets, \texttt{fluxogram/multi-document}).
-%   \item[] \DescribeMacro{\FlowManualInput}\cs{FlowManualInput} --- Manual Input (sloped-top trapezoid, \texttt{fluxogram/manual-input}).
-%   \item[] \DescribeMacro{\FlowDatabase}\cs{FlowDatabase} (alias \DescribeMacro{\FlowDirectAccess}\cs{FlowDirectAccess}) --- Direct-Access Storage / Magnetic Disk (vertical cylinder, \texttt{fluxogram/database}).
-%   \item[] \DescribeMacro{\FlowSequentialStorage}\cs{FlowSequentialStorage} --- Sequential Access Storage / Magnetic Tape (circle with bottom-right tail, \texttt{fluxogram/seq-storage}).
-%   \item[] \DescribeMacro{\FlowInternalStorage}\cs{FlowInternalStorage} --- Internal Storage (rectangle with top and left internal bars, \texttt{fluxogram/internal-storage}).
-%   \item[] \DescribeMacro{\FlowDisplay}\cs{FlowDisplay} --- Display (pointed-left, rounded-right terminal screen, \texttt{fluxogram/display}).
-%   \item[] \DescribeMacro{\FlowCard}\cs{FlowCard} --- Card / Punched Card (top-left chamfered rectangle, \texttt{fluxogram/card}).
+%   \item[] \DescribeMacro{\FlowData}\cs{FlowData} --- Generic Data / I/O (parallelogram, mapping \texttt{flowchart/data}).
+%   \item[] \DescribeMacro{\FlowStoredData}\cs{FlowStoredData} --- Stored Data (curved cylinder-arc box, \texttt{flowchart/stored-data}).
+%   \item[] \DescribeMacro{\FlowDocument}\cs{FlowDocument} --- Single Document (wavy-bottom tape, \texttt{flowchart/document}).
+%   \item[] \DescribeMacro{\FlowMultiDocument}\cs{FlowMultiDocument} --- Multiple Documents (stacked wavy-bottom sheets, \texttt{flowchart/multi-document}).
+%   \item[] \DescribeMacro{\FlowManualInput}\cs{FlowManualInput} --- Manual Input (sloped-top trapezoid, \texttt{flowchart/manual-input}).
+%   \item[] \DescribeMacro{\FlowDatabase}\cs{FlowDatabase} (alias \DescribeMacro{\FlowDirectAccess}\cs{FlowDirectAccess}) --- Direct-Access Storage / Magnetic Disk (vertical cylinder, \texttt{flowchart/database}).
+%   \item[] \DescribeMacro{\FlowSequentialStorage}\cs{FlowSequentialStorage} --- Sequential Access Storage / Magnetic Tape (circle with bottom-right tail, \texttt{flowchart/seq-storage}).
+%   \item[] \DescribeMacro{\FlowInternalStorage}\cs{FlowInternalStorage} --- Internal Storage (rectangle with top and left internal bars, \texttt{flowchart/internal-storage}).
+%   \item[] \DescribeMacro{\FlowDisplay}\cs{FlowDisplay} --- Display (pointed-left, rounded-right terminal screen, \texttt{flowchart/display}).
+%   \item[] \DescribeMacro{\FlowCard}\cs{FlowCard} --- Card / Punched Card (top-left chamfered rectangle, \texttt{flowchart/card}).
 % \end{description}
 %
 % \subsection{Process Symbols (Clause 7 --- 8 Symbols)}
 % \begin{description}
-%   \item[] \DescribeMacro{\FlowProcess}\cs{FlowProcess} --- General Process (rectangle, \texttt{fluxogram/process}).
-%   \item[] \DescribeMacro{\FlowPredefined}\cs{FlowPredefined} --- Predefined Process / Subroutine (rectangle with double vertical side bars, \texttt{fluxogram/predefined}).
-%   \item[] \DescribeMacro{\FlowManualOp}\cs{FlowManualOp} --- Manual Operation (inverted trapezoid, \texttt{fluxogram/manual-op}).
-%   \item[] \DescribeMacro{\FlowPreparation}\cs{FlowPreparation} --- Preparation / Initialization (hexagon, \texttt{fluxogram/preparation}).
-%   \item[] \DescribeMacro{\FlowDecision}\cs{FlowDecision} --- Decision / Branch (diamond, \texttt{fluxogram/decision}).
-%   \item[] \DescribeMacro{\FlowLoopStart}\cs{FlowLoopStart} --- Loop Limit Begin (top-chamfered hexagon, \texttt{fluxogram/loop-start}).
-%   \item[] \DescribeMacro{\FlowLoopEnd}\cs{FlowLoopEnd} --- Loop Limit End (bottom-chamfered hexagon, \texttt{fluxogram/loop-end}).
-%   \item[] \DescribeMacro{\FlowParallel}\cs{FlowParallel} --- Parallel Mode / Synchronization (double parallel horizontal bars, \texttt{fluxogram/parallel}).
+%   \item[] \DescribeMacro{\FlowProcess}\cs{FlowProcess} --- General Process (rectangle, \texttt{flowchart/process}).
+%   \item[] \DescribeMacro{\FlowPredefined}\cs{FlowPredefined} --- Predefined Process / Subroutine (rectangle with double vertical side bars, \texttt{flowchart/predefined}).
+%   \item[] \DescribeMacro{\FlowManualOp}\cs{FlowManualOp} --- Manual Operation (inverted trapezoid, \texttt{flowchart/manual-op}).
+%   \item[] \DescribeMacro{\FlowPreparation}\cs{FlowPreparation} --- Preparation / Initialization (hexagon, \texttt{flowchart/preparation}).
+%   \item[] \DescribeMacro{\FlowDecision}\cs{FlowDecision} --- Decision / Branch (diamond, \texttt{flowchart/decision}).
+%   \item[] \DescribeMacro{\FlowLoopStart}\cs{FlowLoopStart} --- Loop Limit Begin (top-chamfered hexagon, \texttt{flowchart/loop-start}).
+%   \item[] \DescribeMacro{\FlowLoopEnd}\cs{FlowLoopEnd} --- Loop Limit End (bottom-chamfered hexagon, \texttt{flowchart/loop-end}).
+%   \item[] \DescribeMacro{\FlowParallel}\cs{FlowParallel} --- Parallel Mode / Synchronization (double parallel horizontal bars, \texttt{flowchart/parallel}).
 % \end{description}
 %
 % \subsection{Special Symbols (Clause 9 --- 5 Symbols)}
 % \begin{description}
-%   \item[] \DescribeMacro{\FlowTerminator}\cs{FlowTerminator} --- Terminator: Start / End / Interrupt (stadium pill, \texttt{fluxogram/terminator}).
-%   \item[] \DescribeMacro{\FlowConnector}\cs{FlowConnector} --- On-Page Connector (compact circle, \texttt{fluxogram/connector}).
-%   \item[] \DescribeMacro{\FlowOffPage}\cs{FlowOffPage} --- Off-Page Connector (home-plate pentagon, \texttt{fluxogram/offpage}).
-%   \item[] \DescribeMacro{\FlowAnnotation}\cs{FlowAnnotation} --- Annotation / Comment (open-right bracket box, \texttt{fluxogram/annotation}).
-%   \item[] \DescribeMacro{\FlowDelay}\cs{FlowDelay} --- Delay (D-shaped rounded-right box, \texttt{fluxogram/delay}).
+%   \item[] \DescribeMacro{\FlowTerminator}\cs{FlowTerminator} --- Terminator: Start / End / Interrupt (stadium pill, \texttt{flowchart/terminator}).
+%   \item[] \DescribeMacro{\FlowConnector}\cs{FlowConnector} --- On-Page Connector (compact circle, \texttt{flowchart/connector}).
+%   \item[] \DescribeMacro{\FlowOffPage}\cs{FlowOffPage} --- Off-Page Connector (home-plate pentagon, \texttt{flowchart/offpage}).
+%   \item[] \DescribeMacro{\FlowAnnotation}\cs{FlowAnnotation} --- Annotation / Comment (open-right bracket box, \texttt{flowchart/annotation}).
+%   \item[] \DescribeMacro{\FlowDelay}\cs{FlowDelay} --- Delay (D-shaped rounded-right box, \texttt{flowchart/delay}).
 % \end{description}
 %
 % \section{Line Symbols, Containers, and Ports}
 % \begin{description}
 %   \item[] \DescribeMacro{\FlowLine}\cs{FlowLine}\oarg{keys}\marg{from}\marg{to}\marg{label}\par
-%     Solid ISO~5807 flowline with \texttt{fluxogram/flow} arrowhead. Supports all
+%     Solid ISO~5807 flowline with \texttt{flowchart/flow} arrowhead. Supports all
 %     \textsf{modeltex-base} routing (\texttt{route=}, \texttt{bend=}, \texttt{waypoints=}),
-%     marker, and arrow-label keys. Inside \texttt{fluxogram}, registers deferred endpoint
+%     marker, and arrow-label keys. Inside \texttt{flowchart}, registers deferred endpoint
 %     checks via \cs{ModelTeXStageConnection}.
 %   \item[] \DescribeMacro{\FlowDashed}\cs{FlowDashed}\oarg{keys}\marg{from}\marg{to}\marg{label}\par
 %     Dashed alternate path or annotation leader (no arrowhead by default; override with
-%     \texttt{end marker=fluxogram/flow}).
+%     \texttt{end marker=flowchart/flow}).
 %   \item[] \DescribeMacro{\FlowCommLink}\cs{FlowCommLink}\oarg{keys}\marg{from}\marg{to}\marg{label}\par
 %     ISO~5807 Communication Link drawn with a zigzag telecommunication path decoration and
-%     \texttt{fluxogram/flow} arrowhead.
+%     \texttt{flowchart/flow} arrowhead.
 %   \item[] \DescribeMacro{\FlowGroup}\cs{FlowGroup}\oarg{keys}\marg{id}\marg{members}\marg{label}\par
 %     Delegates to \cs{ModelTeXViewGroup} to frame a phase or swimlane on the
 %     \texttt{background} layer.
@@ -273,12 +263,12 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \end{description}
 %
 % \section{Verification and Executable Test Suite}
-% DocStrip extracts \texttt{modeltex-fluxogram-tests.tex} under the dedicated \texttt{test}
+% DocStrip extracts \texttt{modeltex-flowchart-tests.tex} under the dedicated \texttt{test}
 % guard. Run it with \texttt{pdflatex -halt-on-error} and \texttt{lualatex -halt-on-error}.
 % Six automated tests verify the complete contract:
 % \begin{enumerate}
 %   \item \textbf{Forward References and Semantic Ports:}
-%     \emph{Setup:} Opens \texttt{fluxogram} with \cs{FlowLine} declared before
+%     \emph{Setup:} Opens \texttt{flowchart} with \cs{FlowLine} declared before
 %     \cs{FlowTerminator} and \cs{FlowProcess}, using \cs{FlowPort} aliases.
 %     \emph{Expected:} Compiles cleanly and resolves all endpoints.
 %     \emph{Failure shows:} broken deferred staging in \cs{FlowLine}.
@@ -291,19 +281,19 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 %     \emph{Setup:} Declares a \cs{ModelTeXModelElement} and binds two flowchart shapes via
 %     \texttt{model=} with explicit \texttt{bounds=} and a waypointed \cs{FlowLine}.
 %     \emph{Expected:} Asserts exact bound model ID and box $x$-coordinates within 0.02\,pt.
-%   \item \textbf{Dual Mode (Deferred \texttt{fluxogram} vs.\ Immediate \texttt{tikzpicture}):}
+%   \item \textbf{Dual Mode (Deferred \texttt{flowchart} vs.\ Immediate \texttt{tikzpicture}):}
 %     \emph{Execution:} Invokes \cs{FlowTerminator}, \cs{FlowProcess}, \cs{FlowDecision}, and
 %     \cs{FlowLine} inside a plain \texttt{tikzpicture} outside any collector.
 %     \emph{Expected:} Immediate branch draws cleanly with zero errors.
 %   \item \textbf{All Four Published Examples:}
 %     \emph{Execution:} Inputs minimal, program, system, and 23-symbol catalog examples.
 %   \item \textbf{Isolation and ID Reuse:}
-%     \emph{Execution:} Compiles two consecutive \texttt{fluxogram} environments reusing IDs
+%     \emph{Execution:} Compiles two consecutive \texttt{flowchart} environments reusing IDs
 %     \texttt{s} and \texttt{p} with different colors, followed by an ordinary
 %     \texttt{tikzpicture}. \emph{Expected:} Zero option or style leakage.
 % \end{enumerate}
 %
-% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-fluxogram-tests.tex}
+% \VerbatimInput[fontsize=\scriptsize,numbers=left,xleftmargin=2em,breaklines=true]{modeltex-flowchart-tests.tex}
 %
 % \section{References}
 % \begin{itemize}
@@ -323,7 +313,7 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 %
 % \iffalse
 %<*minimal>
-\begin{fluxogram}[kind=program,name=Parity Check]
+\begin{flowchart}[kind=program,name=Parity Check]
   \FlowLine{start.s}{read.n}{}
   \FlowTerminator[at={(0,4.5)}]{start}{Start}
   \FlowData[at={(0,2.8)}]{read}{Read $n$}
@@ -336,10 +326,10 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
   \FlowLine[label pos=e]{even.s}{ok.n}{Yes}
   \FlowLine[route=vh]{ok.s}{stop.w}{}
   \FlowLine[route=vh]{odd.s}{stop.e}{}
-\end{fluxogram}
+\end{flowchart}
 %</minimal>
 %<*program>
-\begin{fluxogram}[kind=program,name=Batch Invoice Processing]
+\begin{flowchart}[kind=program,name=Batch Invoice Processing]
   \FlowTerminator[at={(0,7.2)}]{start}{Start}
   \FlowPreparation[at={(0,5.5)}]{init}{$total \leftarrow 0$\\$i \leftarrow 1$}
   \FlowManualInput[at={(0,3.8)}]{in}{Read $N$ invoices}
@@ -364,10 +354,10 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
   \FlowDashed{tax.e}{note.w}{}
   \FlowLine{add.s}{lend.n}{}
   \FlowLine{lend.s}{stop.n}{}
-\end{fluxogram}
+\end{flowchart}
 %</program>
 %<*system>
-\begin{fluxogram}[kind=system,name=Order Settlement System]
+\begin{flowchart}[kind=system,name=Order Settlement System]
   \ModelTeXModelElement{db-orders}{DataStore}{Central Order Ledger}
   \FlowDocument[at={(0,4.2)}]{doc}{Order Form}
   \FlowManualOp[at={(4.2,4.2)}]{key}{Verify \&\\Key Entry}
@@ -384,10 +374,10 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
   \FlowLine{par.s}{reps.n}{}
   \FlowLine[route=hv]{par.e}{dash.n}{}
   \FlowLine[waypoints={(4.2,-1.1),(0,-1.1)},label pos=s]{db.s}{arc.s}{nightly dump}
-\end{fluxogram}
+\end{flowchart}
 %</system>
 %<*catalog>
-\begin{fluxogram}[kind=data,name=ISO 5807 Catalog]
+\begin{flowchart}[kind=data,name=ISO 5807 Catalog]
   % Data symbols (10)
   \FlowData[at={(0,7.2)}]{d1}{Data (I/O)}
   \FlowStoredData[at={(3.5,7.2)}]{d2}{Stored Data}
@@ -417,22 +407,36 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
   \FlowAnnotation[at={(10.5,-2.3)}]{s4}{Annotation}
   \FlowDelay[at={(14.0,-2.3)}]{s5}{Delay}
   \FlowGroup[draw=violet!60!black,fill=violet!4]{gspec}{s1,s2,s3,s4,s5}{Special Symbols (ISO 5807 Clause 9)}
-\end{fluxogram}
+\end{flowchart}
 %</catalog>
+%<*monochrome>
+\begin{flowchart}[monochrome]
+  \FlowTerminator[at={(0,4.2)}]{s}{Start}
+  \FlowData[at={(0,2.5)}]{r}{Read $x$}
+  \FlowDecision[at={(0,0.6)}]{d}{$x > 0$?}
+  \FlowPredefined[at={(4.2,0.6)}]{p}{Process($x$)}
+  \FlowTerminator[at={(0,-1.4)}]{e}{End}
+  \FlowLine{s.s}{r.n}{}
+  \FlowLine{r.s}{d.n}{}
+  \FlowLine[label pos=n]{d.e}{p.w}{Yes}
+  \FlowLine[label pos=e]{d.s}{e.n}{No}
+  \FlowLine[route=vh]{p.s}{e.e}{}
+\end{flowchart}
+%</monochrome>
 %<*test>
 \documentclass{article}
-\usepackage{modeltex-fluxogram}
+\usepackage{modeltex-flowchart}
 \ExplSyntaxOn
-\msg_new:nnn {fluxogram-test} {failed} {#1}
+\msg_new:nnn {flowchart-test} {failed} {#1}
 \cs_new_protected:Npn \__flux_test_assert:nn #1#2
-  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {fluxogram-test}{failed}{Expected~'#2',~got~'#1'.}}}
+  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {flowchart-test}{failed}{Expected~'#2',~got~'#1'.}}}
 \NewDocumentCommand \FluxTestAssertModel {m m}
   {\__flux_test_assert:nn {\ModelTeXGetModelElement{#1}}{#2}}
 \NewDocumentCommand \FluxTestPosition {m m}
   {
     \pgfextractx{\l_tmpa_dim}{\pgfpointanchor{#1}{center}}
     \dim_compare:nNnF {\dim_abs:n {\l_tmpa_dim - #2}} < {0.02pt}
-      {\msg_fatal:nnn {fluxogram-test}{failed}{Unexpected~x~coordinate~for~'#1'.}}
+      {\msg_fatal:nnn {flowchart-test}{failed}{Unexpected~x~coordinate~for~'#1'.}}
   }
 \NewDocumentCommand \FluxTestExpectedErrors {}
   {
@@ -442,69 +446,70 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \ExplSyntaxOff
 \begin{document}
 % 1. Forward references and semantic ports.
-\begin{fluxogram}[kind=program]
+\begin{flowchart}[kind=program]
   \FlowLine{a.out}{b.in}{go}
   \FlowPort{a}{out}{south}
   \FlowPort{b}{in}{north}
   \FlowTerminator[at={(0,2)}]{a}{Start}
   \FlowProcess[at={(0,0)}]{b}{Run}
-\end{fluxogram}
-\typeout{FLUXOGRAM TEST forward passed}
+\end{flowchart}
+\typeout{FLOWCHART TEST forward passed}
 
 % 2. Invalid view suppression.
 \begingroup
 \FluxTestExpectedErrors
-\begin{fluxogram}
+\begin{flowchart}
   \FlowProcess[at={(0,0)}]{p1}{First}
   \FlowProcess[at={(3,0)}]{p1}{Duplicate}
   \FlowLine{p1}{missing}{bad}
-\end{fluxogram}
+\end{flowchart}
 \endgroup
-\typeout{FLUXOGRAM TEST invalid passed}
+\typeout{FLOWCHART TEST invalid passed}
 
 % 3. OMG DD 1.1 integration: model=, bounds=, waypoints=, shared style=.
-\begin{fluxogram}[kind=system,name=DD Check]
+\begin{flowchart}[kind=system,name=DD Check]
   \ModelTeXModelElement{dom-db}{Database}{Main DB}
   \FlowDatabase[model=dom-db,bounds={1,0,2.2cm,1.2cm}]{db1}{DB Primary}
-  \FlowDatabase[model=dom-db,shared style=fluxogram/data,bounds={6,0,2.2cm,1.2cm}]{db2}{DB Replica}
+  \FlowDatabase[model=dom-db,shared style=flowchart/data,bounds={6,0,2.2cm,1.2cm}]{db2}{DB Replica}
   \FlowLine[waypoints={(3.5,1.2)}]{db1.n}{db2.n}{sync}
   \ModelTeXViewAnnotation{%
     \FluxTestAssertModel{db1}{dom-db}%
     \FluxTestAssertModel{db2}{dom-db}%
     \FluxTestPosition{db1}{1cm}%
     \FluxTestPosition{db2}{6cm}}
-\end{fluxogram}
-\typeout{FLUXOGRAM TEST omgdd passed}
+\end{flowchart}
+\typeout{FLOWCHART TEST omgdd passed}
 
-% 4. Immediate TikZ mode outside fluxogram environment.
+% 4. Immediate TikZ mode outside flowchart environment.
 \begin{tikzpicture}
   \FlowTerminator[at={(0,2)}]{t1}{Begin}
   \FlowDecision[at={(0,0)}]{d1}{OK?}
   \FlowLine{t1.s}{d1.n}{}
 \end{tikzpicture}
-\typeout{FLUXOGRAM TEST immediate passed}
+\typeout{FLOWCHART TEST immediate passed}
 
 % 5. All four published examples compile cleanly.
-\diagramfit{\input{modeltex-fluxogram-minimal.tex}}\par
-\diagramfit{\input{modeltex-fluxogram-program.tex}}\par
-\diagramfit{\input{modeltex-fluxogram-system.tex}}\par
-\diagramfit{\input{modeltex-fluxogram-catalog.tex}}\par
-\typeout{FLUXOGRAM TEST examples passed}
+\diagramfit{\input{modeltex-flowchart-minimal.tex}}\par
+\diagramfit{\input{modeltex-flowchart-program.tex}}\par
+\diagramfit{\input{modeltex-flowchart-system.tex}}\par
+\diagramfit{\input{modeltex-flowchart-catalog.tex}}\par
+\diagramfit{\input{modeltex-flowchart-monochrome.tex}}\par
+\typeout{FLOWCHART TEST examples passed}
 
 % 6. Consecutive flowcharts reuse IDs cleanly and coexist with ordinary TikZ.
-\begin{fluxogram}
+\begin{flowchart}
   \FlowProcess[color=orange!15]{s}{First}
-\end{fluxogram}
-\begin{fluxogram}
+\end{flowchart}
+\begin{flowchart}
   \FlowProcess{s}{Second}
-\end{fluxogram}
+\end{flowchart}
 \begin{tikzpicture}\node[draw] (s) {Plain TikZ};\end{tikzpicture}
-\typeout{FLUXOGRAM TEST isolation passed}
+\typeout{FLOWCHART TEST isolation passed}
 \end{document}
 %</test>
 % \fi
 %
-% \section{Implementation of \textsf{modeltex-fluxogram}}
+% \section{Implementation of \textsf{modeltex-flowchart}}
 % \iffalse
 %<*package>
 % \fi
@@ -514,10 +519,10 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % decoration libraries needed to render all 23 ISO~5807 geometries cleanly. Defines a
 % subtle, grayscale-legible semantic color palette distinguishing Data (green), Process
 % (blue), Decision (amber), Terminator (cyan-teal), and Special symbols (violet).
-% \textbf{Callers:} Loaded by user documents via \verb|\usepackage{modeltex-fluxogram}|.
+% \textbf{Callers:} Loaded by user documents via \verb|\usepackage{modeltex-flowchart}|.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-fluxogram}[2026/12/20 v0.1.1 ISO 5807 flowcharts over OMG DD 1.1]
+\ProvidesPackage{modeltex-flowchart}[2026/12/20 v0.2.0 ISO 5807 flowcharts over OMG DD 1.1]
 \RequirePackage{modeltex-base}[2026/12/20]
 \usetikzlibrary{shapes.geometric,shapes.symbols,shapes.misc,decorations.pathmorphing}
 
@@ -737,65 +742,65 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \textbf{Purpose:} Registers the package's reusable DG styles, DG markers, ISO~5807
 % diagram kinds, and all 23 DI$\to$DG shape mappings plus 3 edge mappings into
 % \textsf{modeltex-base}.
-% \textbf{Callers:} Executed once when \textsf{modeltex-fluxogram} is loaded; used
-% automatically by \texttt{fluxogram} and all \cs{Flow*} macros.
+% \textbf{Callers:} Executed once when \textsf{modeltex-flowchart} is loaded; used
+% automatically by \texttt{flowchart} and all \cs{Flow*} macros.
 %    \begin{modeltexmanualcode}
-\ModelTeXDeclareStyle{fluxogram/process}{draw=fluxProcDraw,fill=fluxProcFill}
-\ModelTeXDeclareStyle{fluxogram/decision}{draw=fluxDecDraw,fill=fluxDecFill}
-\ModelTeXDeclareStyle{fluxogram/data}{draw=fluxDataDraw,fill=fluxDataFill}
-\ModelTeXDeclareStyle{fluxogram/terminator}{draw=fluxTermDraw,fill=fluxTermFill}
-\ModelTeXDeclareStyle{fluxogram/special}{draw=fluxSpecDraw,fill=fluxSpecFill}
+\ModelTeXDeclareStyle{flowchart/process}{draw=fluxProcDraw,fill=fluxProcFill}
+\ModelTeXDeclareStyle{flowchart/decision}{draw=fluxDecDraw,fill=fluxDecFill}
+\ModelTeXDeclareStyle{flowchart/data}{draw=fluxDataDraw,fill=fluxDataFill}
+\ModelTeXDeclareStyle{flowchart/terminator}{draw=fluxTermDraw,fill=fluxTermFill}
+\ModelTeXDeclareStyle{flowchart/special}{draw=fluxSpecDraw,fill=fluxSpecFill}
 
-\ModelTeXDeclareMarker{fluxogram/flow}{Stealth[length=2.4mm]}
-\ModelTeXDeclareMarker{fluxogram/open}{Straight Barb[length=2.3mm]}
+\ModelTeXDeclareMarker{flowchart/flow}{Stealth[length=2.4mm]}
+\ModelTeXDeclareMarker{flowchart/open}{Straight Barb[length=2.3mm]}
 
-\ModelTeXDeclareDiagramKind{fluxogram/program}{}
-\ModelTeXDeclareDiagramKind{fluxogram/system}{}
-\ModelTeXDeclareDiagramKind{fluxogram/data}{}
+\ModelTeXDeclareDiagramKind{flowchart/program}{}
+\ModelTeXDeclareDiagramKind{flowchart/system}{}
+\ModelTeXDeclareDiagramKind{flowchart/data}{}
 
 % Data symbols (10)
-\ModelTeXDefineShapeCommand\FlowData{fluxogram/data}{flux data}
-\ModelTeXDefineShapeCommand\FlowStoredData{fluxogram/stored-data}{flux stored data}
-\ModelTeXDefineShapeCommand\FlowDocument{fluxogram/document}{flux document}
-\ModelTeXDefineShapeCommand\FlowMultiDocument{fluxogram/multi-document}{flux multi document}
-\ModelTeXDefineShapeCommand\FlowManualInput{fluxogram/manual-input}{flux manual input}
-\ModelTeXDefineShapeCommand\FlowDatabase{fluxogram/database}{flux database}
+\ModelTeXDefineShapeCommand\FlowData{flowchart/data}{flux data}
+\ModelTeXDefineShapeCommand\FlowStoredData{flowchart/stored-data}{flux stored data}
+\ModelTeXDefineShapeCommand\FlowDocument{flowchart/document}{flux document}
+\ModelTeXDefineShapeCommand\FlowMultiDocument{flowchart/multi-document}{flux multi document}
+\ModelTeXDefineShapeCommand\FlowManualInput{flowchart/manual-input}{flux manual input}
+\ModelTeXDefineShapeCommand\FlowDatabase{flowchart/database}{flux database}
 \NewDocumentCommand\FlowDirectAccess{O{} m +m}{\FlowDatabase[#1]{#2}{#3}}
-\ModelTeXDefineShapeCommand\FlowSequentialStorage{fluxogram/seq-storage}{flux seq storage}
-\ModelTeXDefineShapeCommand\FlowInternalStorage{fluxogram/internal-storage}{flux internal storage}
-\ModelTeXDefineShapeCommand\FlowDisplay{fluxogram/display}{flux display}
-\ModelTeXDefineShapeCommand\FlowCard{fluxogram/card}{flux card}
+\ModelTeXDefineShapeCommand\FlowSequentialStorage{flowchart/seq-storage}{flux seq storage}
+\ModelTeXDefineShapeCommand\FlowInternalStorage{flowchart/internal-storage}{flux internal storage}
+\ModelTeXDefineShapeCommand\FlowDisplay{flowchart/display}{flux display}
+\ModelTeXDefineShapeCommand\FlowCard{flowchart/card}{flux card}
 
 % Process symbols (8)
-\ModelTeXDefineShapeCommand\FlowProcess{fluxogram/process}{flux process}
-\ModelTeXDefineShapeCommand\FlowPredefined{fluxogram/predefined}{flux predefined}
-\ModelTeXDefineShapeCommand\FlowManualOp{fluxogram/manual-op}{flux manual op}
-\ModelTeXDefineShapeCommand\FlowPreparation{fluxogram/preparation}{flux preparation}
-\ModelTeXDefineShapeCommand\FlowDecision{fluxogram/decision}{flux decision}
-\ModelTeXDefineShapeCommand\FlowLoopStart{fluxogram/loop-start}{flux loop start}
-\ModelTeXDefineShapeCommand\FlowLoopEnd{fluxogram/loop-end}{flux loop end}
-\ModelTeXDefineShapeCommand\FlowParallel{fluxogram/parallel}{flux parallel}
+\ModelTeXDefineShapeCommand\FlowProcess{flowchart/process}{flux process}
+\ModelTeXDefineShapeCommand\FlowPredefined{flowchart/predefined}{flux predefined}
+\ModelTeXDefineShapeCommand\FlowManualOp{flowchart/manual-op}{flux manual op}
+\ModelTeXDefineShapeCommand\FlowPreparation{flowchart/preparation}{flux preparation}
+\ModelTeXDefineShapeCommand\FlowDecision{flowchart/decision}{flux decision}
+\ModelTeXDefineShapeCommand\FlowLoopStart{flowchart/loop-start}{flux loop start}
+\ModelTeXDefineShapeCommand\FlowLoopEnd{flowchart/loop-end}{flux loop end}
+\ModelTeXDefineShapeCommand\FlowParallel{flowchart/parallel}{flux parallel}
 
 % Special symbols (5)
-\ModelTeXDefineShapeCommand\FlowTerminator{fluxogram/terminator}{flux terminator}
-\ModelTeXDefineShapeCommand\FlowConnector{fluxogram/connector}{flux connector}
-\ModelTeXDefineShapeCommand\FlowOffPage{fluxogram/offpage}{flux offpage}
-\ModelTeXDefineShapeCommand\FlowAnnotation{fluxogram/annotation}{flux annotation}
-\ModelTeXDefineShapeCommand\FlowDelay{fluxogram/delay}{flux delay}
+\ModelTeXDefineShapeCommand\FlowTerminator{flowchart/terminator}{flux terminator}
+\ModelTeXDefineShapeCommand\FlowConnector{flowchart/connector}{flux connector}
+\ModelTeXDefineShapeCommand\FlowOffPage{flowchart/offpage}{flux offpage}
+\ModelTeXDefineShapeCommand\FlowAnnotation{flowchart/annotation}{flux annotation}
+\ModelTeXDefineShapeCommand\FlowDelay{flowchart/delay}{flux delay}
 
 % Line symbols (3)
-\ModelTeXDefineConnectorCommand\FlowLine{fluxogram/flow}{end marker=fluxogram/flow}
-\ModelTeXDefineConnectorCommand\FlowDashed{fluxogram/dashed}{dashed,arrows={-}}
-\ModelTeXDefineConnectorCommand\FlowCommLink{fluxogram/comm}{flux comm line,end marker=fluxogram/flow}
+\ModelTeXDefineConnectorCommand\FlowLine{flowchart/flow}{end marker=flowchart/flow}
+\ModelTeXDefineConnectorCommand\FlowDashed{flowchart/dashed}{dashed,arrows={-}}
+\ModelTeXDefineConnectorCommand\FlowCommLink{flowchart/comm}{flux comm line,end marker=flowchart/flow}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Environment, Line Macros, Containers, and Ports}
-% \textbf{Purpose:} Provides the \texttt{fluxogram} environment (translating short
-% \texttt{kind=program|system|data} to \texttt{fluxogram/*} in \texttt{modeltexdiagram}),
+% \textbf{Purpose:} Provides the \texttt{flowchart} environment (translating short
+% \texttt{kind=program, system or data} to \texttt{flowchart/*} in \texttt{modeltexdiagram}),
 % the three ISO~5807 line macros (\cs{FlowLine}, \cs{FlowDashed}, \cs{FlowCommLink}) with
 % automatic deferred staging via \cs{ModelTeXStageConnection}, and thin aliases
 % \cs{FlowGroup} and \cs{FlowPort}.
-% \textbf{Mechanism:} Inside \texttt{fluxogram}, each line macro stages itself via
+% \textbf{Mechanism:} Inside \texttt{flowchart}, each line macro stages itself via
 % \cs{ModelTeXStageConnection} so both endpoints are validated and semantic ports resolved
 % before drawing; when rendered (or called in an immediate \texttt{tikzpicture}),
 % \cs{ModelTeXIfCollectingTF} takes the immediate branch and invokes \cs{modeltexLink}
@@ -805,7 +810,7 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \tl_new:N \l__flux_kind_tl
 \tl_new:N \l__flux_name_tl
 \tl_new:N \l__flux_rest_tl
-\pgfqkeys{/fluxogram/env}{%
+\pgfqkeys{/flowchart/env}{%
   kind/.code={\tl_set:Nn \l__flux_kind_tl {#1}},
   name/.code={\tl_set:Nn \l__flux_name_tl {#1}},
   monochrome/.code={%
@@ -816,16 +821,16 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
     \colorlet{fluxSpecFill}{white}\colorlet{fluxSpecDraw}{black}%
     \tl_put_right:Nn \l__flux_rest_tl {,monochrome}},
   .unknown/.code={\modeltex@appendopt\l__flux_rest_tl{#1}}}
-\NewDocumentEnvironment{fluxogram}{O{}}
+\NewDocumentEnvironment{flowchart}{O{}}
   {
     \tl_set:Nn \l__flux_kind_tl {program}
     \tl_clear:N \l__flux_name_tl
     \tl_clear:N \l__flux_rest_tl
-    \pgfqkeys{/fluxogram/env}{#1}
+    \pgfqkeys{/flowchart/env}{#1}
     \use:e
       {
         \exp_not:N \begin{modeltexdiagram}[
-          kind=fluxogram/\exp_not:V \l__flux_kind_tl,
+          kind=flowchart/\exp_not:V \l__flux_kind_tl,
           name={\exp_not:V \l__flux_name_tl}
           \exp_not:V \l__flux_rest_tl]
       }
