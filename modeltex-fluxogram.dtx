@@ -714,44 +714,40 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 \ModelTeXDeclareDiagramKind{fluxogram/system}{}
 \ModelTeXDeclareDiagramKind{fluxogram/data}{}
 
-\newcommand\flux@defshape[3]{%
-  \expandafter\newcommand\csname flux@ren@#1\endcsname[3]{\modeltexMake{#2}{##1}{##2}{##3}}%
-  \expandafter\ModelTeXDeclareShapeMapping\expandafter{\expandafter f\expandafter l\expandafter u\expandafter x\expandafter o\expandafter g\expandafter r\expandafter a\expandafter m\expandafter /#1}%
-    {\csname flux@ren@#1\endcsname}%
-  \expandafter\NewDocumentCommand\csname #3\endcsname{O{} m +m}{%
-    \ModelTeXIfCollectingTF
-      {\ModelTeXViewShape[##1]{fluxogram/#1}{##2}{##3}}
-      {\modeltexMake{#2}{##1}{##2}{##3}}}}
-
 % Data symbols (10)
-\flux@defshape{data}{flux data}{FlowData}
-\flux@defshape{stored-data}{flux stored data}{FlowStoredData}
-\flux@defshape{document}{flux document}{FlowDocument}
-\flux@defshape{multi-document}{flux multi document}{FlowMultiDocument}
-\flux@defshape{manual-input}{flux manual input}{FlowManualInput}
-\flux@defshape{database}{flux database}{FlowDatabase}
+\ModelTeXDefineShapeCommand\FlowData{fluxogram/data}{flux data}
+\ModelTeXDefineShapeCommand\FlowStoredData{fluxogram/stored-data}{flux stored data}
+\ModelTeXDefineShapeCommand\FlowDocument{fluxogram/document}{flux document}
+\ModelTeXDefineShapeCommand\FlowMultiDocument{fluxogram/multi-document}{flux multi document}
+\ModelTeXDefineShapeCommand\FlowManualInput{fluxogram/manual-input}{flux manual input}
+\ModelTeXDefineShapeCommand\FlowDatabase{fluxogram/database}{flux database}
 \NewDocumentCommand\FlowDirectAccess{O{} m +m}{\FlowDatabase[#1]{#2}{#3}}
-\flux@defshape{seq-storage}{flux seq storage}{FlowSequentialStorage}
-\flux@defshape{internal-storage}{flux internal storage}{FlowInternalStorage}
-\flux@defshape{display}{flux display}{FlowDisplay}
-\flux@defshape{card}{flux card}{FlowCard}
+\ModelTeXDefineShapeCommand\FlowSequentialStorage{fluxogram/seq-storage}{flux seq storage}
+\ModelTeXDefineShapeCommand\FlowInternalStorage{fluxogram/internal-storage}{flux internal storage}
+\ModelTeXDefineShapeCommand\FlowDisplay{fluxogram/display}{flux display}
+\ModelTeXDefineShapeCommand\FlowCard{fluxogram/card}{flux card}
 
 % Process symbols (8)
-\flux@defshape{process}{flux process}{FlowProcess}
-\flux@defshape{predefined}{flux predefined}{FlowPredefined}
-\flux@defshape{manual-op}{flux manual op}{FlowManualOp}
-\flux@defshape{preparation}{flux preparation}{FlowPreparation}
-\flux@defshape{decision}{flux decision}{FlowDecision}
-\flux@defshape{loop-start}{flux loop start}{FlowLoopStart}
-\flux@defshape{loop-end}{flux loop end}{FlowLoopEnd}
-\flux@defshape{parallel}{flux parallel}{FlowParallel}
+\ModelTeXDefineShapeCommand\FlowProcess{fluxogram/process}{flux process}
+\ModelTeXDefineShapeCommand\FlowPredefined{fluxogram/predefined}{flux predefined}
+\ModelTeXDefineShapeCommand\FlowManualOp{fluxogram/manual-op}{flux manual op}
+\ModelTeXDefineShapeCommand\FlowPreparation{fluxogram/preparation}{flux preparation}
+\ModelTeXDefineShapeCommand\FlowDecision{fluxogram/decision}{flux decision}
+\ModelTeXDefineShapeCommand\FlowLoopStart{fluxogram/loop-start}{flux loop start}
+\ModelTeXDefineShapeCommand\FlowLoopEnd{fluxogram/loop-end}{flux loop end}
+\ModelTeXDefineShapeCommand\FlowParallel{fluxogram/parallel}{flux parallel}
 
 % Special symbols (5)
-\flux@defshape{terminator}{flux terminator}{FlowTerminator}
-\flux@defshape{connector}{flux connector}{FlowConnector}
-\flux@defshape{offpage}{flux offpage}{FlowOffPage}
-\flux@defshape{annotation}{flux annotation}{FlowAnnotation}
-\flux@defshape{delay}{flux delay}{FlowDelay}
+\ModelTeXDefineShapeCommand\FlowTerminator{fluxogram/terminator}{flux terminator}
+\ModelTeXDefineShapeCommand\FlowConnector{fluxogram/connector}{flux connector}
+\ModelTeXDefineShapeCommand\FlowOffPage{fluxogram/offpage}{flux offpage}
+\ModelTeXDefineShapeCommand\FlowAnnotation{fluxogram/annotation}{flux annotation}
+\ModelTeXDefineShapeCommand\FlowDelay{fluxogram/delay}{flux delay}
+
+% Line symbols (3)
+\ModelTeXDefineConnectorCommand\FlowLine{fluxogram/flow}{end marker=fluxogram/flow}
+\ModelTeXDefineConnectorCommand\FlowDashed{fluxogram/dashed}{dashed,arrows={-}}
+\ModelTeXDefineConnectorCommand\FlowCommLink{fluxogram/comm}{flux comm line,end marker=fluxogram/flow}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Environment, Line Macros, Containers, and Ports}
@@ -790,39 +786,6 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
   }
   {\end{modeltexdiagram}}
 
-\cs_new_protected:Npn \__flux_draw_link:nnnnn #1#2#3#4#5
-  {
-    \group_begin:
-      \modeltexLabelReset
-      \__modeltex_view_endpoint:Nn \l__modeltex_source_tl {#3}
-      \__modeltex_view_endpoint:Nn \l__modeltex_target_tl {#4}
-      \use:e
-        {
-          \exp_not:N \modeltexLink[route=straight,\exp_not:n {#1},\exp_not:n {#2}]
-            {\exp_not:V \l__modeltex_source_tl}
-            {\exp_not:V \l__modeltex_target_tl}
-            {\exp_not:n {#5}}
-        }
-    \group_end:
-  }
-\NewDocumentCommand \FlowLine {O{} m m +m}
-  {
-    \ModelTeXIfCollectingTF
-      {\ModelTeXStageConnection{#2,#3}{\FlowLine[#1]{#2}{#3}{#4}}}
-      {\__flux_draw_link:nnnnn {end~marker=fluxogram/flow}{#1}{#2}{#3}{#4}}
-  }
-\NewDocumentCommand \FlowDashed {O{} m m +m}
-  {
-    \ModelTeXIfCollectingTF
-      {\ModelTeXStageConnection{#2,#3}{\FlowDashed[#1]{#2}{#3}{#4}}}
-      {\__flux_draw_link:nnnnn {dashed,arrows={-}}{#1}{#2}{#3}{#4}}
-  }
-\NewDocumentCommand \FlowCommLink {O{} m m +m}
-  {
-    \ModelTeXIfCollectingTF
-      {\ModelTeXStageConnection{#2,#3}{\FlowCommLink[#1]{#2}{#3}{#4}}}
-      {\__flux_draw_link:nnnnn {flux~comm~line,end~marker=fluxogram/flow}{#1}{#2}{#3}{#4}}
-  }
 \NewDocumentCommand \FlowGroup {O{} m m +m}
   {\ModelTeXViewGroup[#1]{#2}{#3}{#4}}
 \NewDocumentCommand \FlowPort {m m m}
