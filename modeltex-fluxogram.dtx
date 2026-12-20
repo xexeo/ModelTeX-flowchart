@@ -498,7 +498,7 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % \textbf{Callers:} Loaded by user documents via \verb|\usepackage{modeltex-fluxogram}|.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-fluxogram}[2026/12/20 v0.1.0 ISO 5807 flowcharts over OMG DD 1.1]
+\ProvidesPackage{modeltex-fluxogram}[2026/12/20 v0.1.1 ISO 5807 flowcharts over OMG DD 1.1]
 \RequirePackage{modeltex-base}[2026/12/20]
 \usetikzlibrary{shapes.geometric,shapes.symbols,shapes.misc,decorations.pathmorphing}
 
@@ -524,6 +524,38 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
 % Storage tape tail, Annotation open bracket, and Parallel Mode double bars. Every
 % \texttt{path picture} polygon uses \texttt{sharp corners} to prevent rounding inheritance.
 %    \begin{modeltexmanualcode}
+% Custom PGF shapes so fill=, color=, draw=, and \ModelTeXSetStyle apply natively
+\pgfdeclareshape{flux manual input shape}{%
+  \inheritsavedanchors[from=rectangle]
+  \inheritanchorborder[from=rectangle]
+  \inheritanchor[from=rectangle]{center}\inheritanchor[from=rectangle]{north}\inheritanchor[from=rectangle]{south}
+  \inheritanchor[from=rectangle]{east}\inheritanchor[from=rectangle]{west}
+  \inheritanchor[from=rectangle]{north east}\inheritanchor[from=rectangle]{north west}
+  \inheritanchor[from=rectangle]{south east}\inheritanchor[from=rectangle]{south west}
+  \backgroundpath{%
+    \southwest \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+    \northeast \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+    \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@yb - 2.8mm}}%
+    \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@yb}}%
+    \pgfpathlineto{\pgfpoint{\pgf@xb}{\pgf@ya}}%
+    \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%
+    \pgfpathclose}}
+\pgfdeclareshape{flux delay shape}{%
+  \inheritsavedanchors[from=rectangle]
+  \inheritanchorborder[from=rectangle]
+  \inheritanchor[from=rectangle]{center}\inheritanchor[from=rectangle]{north}\inheritanchor[from=rectangle]{south}
+  \inheritanchor[from=rectangle]{east}\inheritanchor[from=rectangle]{west}
+  \inheritanchor[from=rectangle]{north east}\inheritanchor[from=rectangle]{north west}
+  \inheritanchor[from=rectangle]{south east}\inheritanchor[from=rectangle]{south west}
+  \backgroundpath{%
+    \southwest \pgf@xa=\pgf@x \pgf@ya=\pgf@y
+    \northeast \pgf@xb=\pgf@x \pgf@yb=\pgf@y
+    \pgf@yc=0.5\pgf@yb \advance\pgf@yc by -0.5\pgf@ya
+    \pgfpathmoveto{\pgfpoint{\pgf@xa}{\pgf@yb}}%
+    \pgfpathlineto{\pgfpoint{\pgf@xb - \pgf@yc}{\pgf@yb}}%
+    \pgfpatharc{90}{-90}{\pgf@yc}%
+    \pgfpathlineto{\pgfpoint{\pgf@xa}{\pgf@ya}}%
+    \pgfpathclose}}
 \tikzset{
   flux base/.style={
     modeltex node,
@@ -565,14 +597,8 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
     }
   },
   flux manual input/.style={
-    flux base,draw=none,fill=none,minimum height=1.05cm,
-    path picture={
-      \draw[sharp corners,line width=0.65pt,draw=fluxDataDraw,fill=fluxDataFill]
-        ([yshift=-2.8mm]path picture bounding box.north west) --
-        (path picture bounding box.north east) --
-        (path picture bounding box.south east) --
-        (path picture bounding box.south west) -- cycle;
-    }
+    flux base,shape=flux manual input shape,minimum height=1.05cm,
+    draw=fluxDataDraw,fill=fluxDataFill
   },
   flux database/.style={
     flux base,cylinder,shape border rotate=90,aspect=0.28,
@@ -678,14 +704,8 @@ GENERATED FILE: do not edit; change modeltex-fluxogram.dtx instead.
     }
   },
   flux delay/.style={
-    flux base,draw=none,fill=none,minimum width=2.2cm,minimum height=0.92cm,
-    path picture={
-      \draw[line width=0.65pt,draw=fluxSpecDraw,fill=fluxSpecFill]
-        (path picture bounding box.north west) --
-        ([xshift=-4.6mm]path picture bounding box.north east)
-        arc[start angle=90,end angle=-90,radius=4.6mm] --
-        (path picture bounding box.south west) -- cycle;
-    }
+    flux base,shape=flux delay shape,minimum width=2.2cm,minimum height=0.92cm,
+    draw=fluxSpecDraw,fill=fluxSpecFill
   },
   % --- Line Styles (Clause 8) ---
   flux comm line/.style={
