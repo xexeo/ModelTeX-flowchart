@@ -45,9 +45,12 @@
         <h1>Fluxogramas tradicionais ISO 5807 em LaTeX &amp; TikZ</h1>
         <p class="lead">Desenhe fluxogramas de dados, programas e sistemas com todos os 23 símbolos normativos da norma ISO 5807 e 3 tipos de linha, construídos nativamente sobre a arquitetura OMG Diagram Definition 1.1 do <code>modeltex-base</code> — com referências futuras, portas semânticas, grupos, <code>bounds=</code>, <code>waypoints=</code> e vínculos <code>model=</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="../manual.pdf">Ler o Manual em 4 Fases (PDF)</a>
-          <a class="btn btn-secondary" href="#examples">Explorar Exemplos</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-fluxogram">GitHub</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
+
       </div>
     </section>
 
@@ -117,6 +120,28 @@
 pdflatex -halt-on-error modeltex-fluxogram-tests.tex
 lualatex -halt-on-error modeltex-fluxogram-tests.tex
 lualatex modeltex-fluxogram.dtx</code></pre>
+      </div>
+    </section>
+      <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Referência rápida</h2>
+        <p>Declare símbolos com identificadores e ligue suas âncoras com linhas de fluxo. <a href="../manual.pdf">Consulte o manual para ver todas as opções.</a></p>
+        <pre><code>\usepackage{modeltex-fluxogram}
+
+\begin{fluxogram}[kind=program,name=Parity Check]
+  \FlowLine{start.s}{read.n}{}
+  \FlowTerminator[at={(0,4.5)}]{start}{Start}
+  \FlowData[at={(0,2.8)}]{read}{Read $n$}
+  \FlowDecision[at={(0,0.8)}]{even}{$n \bmod 2 = 0$?}
+  \FlowProcess[at={(4.4,0.8)}]{odd}{Print ``Odd&#x27;&#x27;}
+  \FlowProcess[at={(0,-1.4)}]{ok}{Print ``Even&#x27;&#x27;}
+  \FlowTerminator[at={(2.2,-3.2)}]{stop}{End}
+  \FlowLine{read.s}{even.n}{}
+  \FlowLine[label pos=n]{even.e}{odd.w}{No}
+  \FlowLine[label pos=e]{even.s}{ok.n}{Yes}
+  \FlowLine[route=vh]{ok.s}{stop.w}{}
+  \FlowLine[route=vh]{odd.s}{stop.e}{}
+\end{fluxogram}</code></pre>
       </div>
     </section>
   </main>
